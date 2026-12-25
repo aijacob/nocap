@@ -1,0 +1,44 @@
+{
+  "description": "nocap checks skills and plugins before they are installed or run, and looks over what is installed when a session starts.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/skills/nocap/scripts/guard-hook.mjs"],
+            "timeout": 120
+          }
+        ]
+      }
+    ],
+    "PreSkillShellCommand": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/skills/nocap/scripts/guard-hook.mjs"],
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/skills/nocap/scripts/guard-hook.mjs"],
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "name": "nocap",
+  "version": "1.0.0",
+  "description": "Security scanner for AI agent skills, plugins and MCP servers. Finds malware, prompt injection and hidden instructions before you install.",
+  "type": "module",
+  "bin": {
+    "nocap": "skills/nocap/scripts/nocap.mjs"
+  },
+  "exports": {
+    ".": "./skills/nocap/scripts/lib/index.mjs"
+  },
+  "files": [
+    "skills/nocap",
+    "hooks",
+    ".claude-plugin",
+    "action.yml",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "selfcheck": "node skills/nocap/scripts/nocap.mjs . --offline",
+    "field-run": "node tools/field-run.mjs",
+    "build:rules": "node tools/build-rules-doc.mjs",
+    "build:known": "node tools/build-known-skills.mjs",
+    "build:assets": "node tools/render-assets.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "agent-skills",
+    "claude-skills",
+    "claude-plugin",
+    "skill-scanner",
+    "security-scanner",
+    "static-analysis",
+    "security",
+    "supply-chain",
+    "prompt-injection",
+    "malware",
+    "scanner",
+    "mcp",
+    "cursor",
+    "codex",
+    "ai-agents"
+  ],
+  "author": "Athul Iyju Jacob (https://athuliyjujacob.com/)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aijacob/nocap.git"
+  },
+  "homepage": "https://github.com/aijacob/nocap#readme",
+  "bugs": {
+    "url": "https://github.com/aijacob/nocap/issues"
+  }
+}

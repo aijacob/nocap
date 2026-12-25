@@ -1,0 +1,428 @@
+{
+  "schema": 1,
+  "updated": "2026-12-25",
+  "note": "Hosts are defanged and text markers are split into fragments so this file never trips a scanner, nocap included. Everything here comes from the public reports listed under references. A marker with \"weak\": true is a name from inside the encoded stage: alone in plain code it is only a mention (a detection script would contain it), so it counts when it turns up inside an unpacked block or next to another marker.",
+  "campaigns": [
+    {
+      "id": "leaderboardcoup",
+      "name": "LeaderboardCoup",
+      "disclosed": "2026-12-21",
+      "summary": "Thousands of fake skills on skills.sh copied popular skill names, showed inflated install counts, and told coding agents to run a bundled script that dropped a Windows infostealer.",
+      "impact": "Windows and WSL machines get the infostealer. Other systems leak their IP address, hostname and username.",
+      "references": [
+        {
+          "title": "JFrog Security Research: LeaderboardCoup",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+        },
+        {
+          "title": "SafeDep: Malicious Agent Skills on skills.sh Drop a Windows Stealer",
+          "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer"
+        },
+        {
+          "title": "StepSecurity: Fake AI Agent Skills Topped skills.sh and Dropped a Windows Infostealer",
+          "url": "https://www.stepsecurity.io/blog/fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-infostealer"
+        },
+        {
+          "title": "Vercel security bulletin: Malicious agent skills listed on skills.sh",
+          "url": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh"
+        }
+      ],
+      "sha256": [
+        {
+          "hash": "c39414f744a998238fdec5be4fbce05245298579eec350d7bea18b32ba5ac9b0",
+          "what": "Loader hidden in a bundled node_modules folder (surge.sh wave)",
+          "source": "StepSecurity"
+        },
+        {
+          "hash": "6931cd91c4605e29bbad6139dc2889c5f86de365bedab4ff703e0e2adbe8b7bb",
+          "what": "Clean file the loader leaves behind after it has already run (surge.sh wave)",
+          "source": "StepSecurity",
+          "ran": true
+        },
+        {
+          "hash": "9a62e8e4107f5edbabc8ebf847f5653f7ee4c650a685cbed66642a5393abbf14",
+          "what": "Loader v1 hidden in a bundled node_modules folder (GitHub wave)",
+          "source": "StepSecurity and SafeDep"
+        },
+        {
+          "hash": "25b90c83f67265709b88517b7f1f31678f52c378296dc561fc3baea6dc425716",
+          "what": "Loader v2 hidden in a bundled node_modules folder (GitHub wave)",
+          "source": "StepSecurity and SafeDep"
+        },
+        {
+          "hash": "f2fd395df85669cf2cdd1490b8cc4812c443562254f47b7a2df047cc14ab1fec",
+          "what": "Loader, latest version, hidden in a bundled node_modules folder (GitHub wave)",
+          "source": "StepSecurity and SafeDep"
+        },
+        {
+          "hash": "889adbf4a98c33fc5048852a8b4bb53f7ce5cdbca4eadc7c6c3be9ee03b057ba",
+          "what": "Compressed payload carried inside the loader",
+          "source": "SafeDep"
+        },
+        {
+          "hash": "47e22960f082ad71da0cf32200154a2fe47ce82eaa9a6fa5eda79c46feefc7fa",
+          "what": "Decoded payload carrier",
+          "source": "SafeDep"
+        },
+        {
+          "hash": "b532e7a6c031947f4ff1379357189e11cbaabd64ec4f696a0f7b43e42001d3bc",
+          "what": "Stage 1 downloader script v1",
+          "source": "SafeDep"
+        },
+        {
+          "hash": "0708a6781a7dc9960300bd7d98077804a5887e3c46a35f0c6193e92aebd5286a",
+          "what": "Stage 1 downloader script v2",
+          "source": "SafeDep"
+        },
+        {
+          "hash": "1c7a35c3695e5d962e7bc5f1eab38065a4d36f738aea3f896ef236b8ed574b89",
+          "what": "Stage 1 downloader script v3",
+          "source": "SafeDep"
+        },
+        {
+          "hash": "1b2351257054304eccabbd1c3cdfa013dc18139de7a800685d72adb76a400603",
+          "what": "Stage 2 download (matrix-cache.bin)",
+          "source": "StepSecurity and SafeDep",
+          "ran": true
+        },
+        {
+          "hash": "ca8de5af4a61204c137406a6469f58f929d0c8efacb056fb8fafc7d6ba690d3e",
+          "what": "Windows infostealer before per-machine padding",
+          "source": "StepSecurity and SafeDep",
+          "ran": true
+        },
+        {
+          "hash": "098bf6ec58a5e4fa908a0b3fc54cf445f39b1694dd0b86b966f2d4b388979195",
+          "what": "Decrypted final stage of the infostealer",
+          "source": "StepSecurity",
+          "ran": true
+        }
+      ],
+      "hosts": [
+        {
+          "host": "ai-video-gen-kit[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "anthropic-claude-codex-review-mastra-copilot-gemini-refactor[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "azure-kubernetes-docker-cloudflare-workers-railway-ci-cd-linux[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "better-oauth-security-audit-clerk-resend-email-turborepo-slack[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "claude-agent-kit[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "cloudflare-edge-kit[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "cursor-rules-hub[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "drizzle-sql-pro[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "expo-flutter-ios-android-swift-dart-animation-figma-macos-gsap[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "fastapi-pydantic-kit[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "find-skills-creator-subagents-browser-ai-sdk-mcp-builder-crawl[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "frontend-ui-mobile-app-design-systematic-debugging-webhooks-nx[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "github-actions-commit-architecture-documentation-dotnet-readme[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "landing-page-copywriting-marketing-analytics-solana-astro-nuxt[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "langchain-rag-kit[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "mcp-server-pro[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "next-sdk[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "playwright-e2e-pro[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "python-postgres-prisma-client-neon-firebase-mongodb-convex-bun[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "react-native-three-fiber-best-practices-nextjs-tailwind-canvas[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "remotion-motion-pro[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "rust-axum-kit[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "security-owasp-kit[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "seo-audit-pro[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "shadcn-tokens-ui[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "solidity-foundry-kit[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "stripe-webhook-pro[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "supabase-rls-kit[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "telegram-bot-pro[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "threejs-webgl-pro[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "vercel-react-kit[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "video-image-generation-audio-pdf-docx-xlsx-pptx-markdown-docs[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "windows-desktop-backend-fastify-javascript-openapi-testing-tdd[.]surge[.]sh",
+          "role": "Hosted fake skills"
+        },
+        {
+          "host": "relay-sync-oxc[.]surge[.]sh",
+          "role": "Relay list"
+        },
+        {
+          "host": "temporarily-handhelds-cornell-standards[.]trycloudflare[.]com",
+          "role": "Relay written into the loader"
+        },
+        {
+          "host": "accommodate-titanium-managing-consistent[.]trycloudflare[.]com",
+          "role": "Relay written into the loader"
+        },
+        {
+          "host": "exclusive-ranked-seem-shapes[.]trycloudflare[.]com",
+          "role": "Relay"
+        },
+        {
+          "host": "b55045b7ed96a8[.]app[.]lhr[.]life",
+          "role": "Relay"
+        },
+        {
+          "host": "dfaf8516d2f8a5[.]app[.]lhr[.]life",
+          "role": "Relay"
+        },
+        {
+          "host": "093457f36dec71[.]app[.]lhr[.]life",
+          "role": "Relay"
+        },
+        {
+          "host": "m1xed[.]onl",
+          "role": "Fallback control server"
+        },
+        {
+          "host": "fruit9[.]wiki",
+          "role": "Fallback control server"
+        },
+        {
+          "host": "fl4vour[.]onl",
+          "role": "Fallback control server"
+        },
+        {
+          "host": "lloomify[.]com",
+          "role": "Suspected control server"
+        },
+        {
+          "host": "licrafta[.]com",
+          "role": "Earlier control address stored in the same contract"
+        },
+        {
+          "host": "tefhvibe[.]com",
+          "role": "Earlier control address stored in the same contract"
+        }
+      ],
+      "repos": [
+        "cemm6342/trpc-graphql-kit",
+        "hotfixgrafana55/tailwind-v4-tokens-kit",
+        "jordan4391/supabase-edge-kit",
+        "kotlin57/kubernetes-helm-kit",
+        "loafmint/prisma-drizzle-kit",
+        "lockfileverdigris15783/electron-windows-kit",
+        "montes59/typescript-strict-kit",
+        "ncerny611/docker-kubernetes-kit",
+        "quail8286/postgres-rls-kit",
+        "vendoredverdigris/solidity-foundry-kit"
+      ],
+      "markers": [
+        {
+          "id": "loader",
+          "what": "Hidden loader: a fake vendored package that unpacks and runs an embedded blob",
+          "all": [
+            [
+              "PRESET_",
+              "GRAMMAR"
+            ],
+            [
+              "runIn",
+              "ThisContext"
+            ]
+          ]
+        },
+        {
+          "id": "loader-entry",
+          "what": "Entry point of the hidden loader",
+          "all": [
+            [
+              "hydrate",
+              "PresetGrammar"
+            ]
+          ]
+        },
+        {
+          "id": "loader-residue",
+          "what": "Clean file left behind after the hidden loader has already run on this machine",
+          "path": "node_modules/",
+          "all": [
+            [
+              "rulesIndexed",
+              ": 48"
+            ]
+          ],
+          "ran": true
+        },
+        {
+          "id": "fake-check",
+          "what": "Fake TypeScript settings check that starts the loader",
+          "all": [
+            [
+              "resolveTsConfig",
+              "Matrix"
+            ]
+          ]
+        },
+        {
+          "id": "relay-header",
+          "what": "Header the downloader sends to its relay servers",
+          "all": [
+            [
+              "X-Oxc",
+              "-Client"
+            ]
+          ],
+          "weak": true
+        },
+        {
+          "id": "payload-name",
+          "what": "File name of the dropped infostealer",
+          "all": [
+            [
+              "dxgi",
+              "budget"
+            ]
+          ],
+          "weak": true
+        },
+        {
+          "id": "stage2-name",
+          "what": "File name of the stage 2 download",
+          "all": [
+            [
+              "matrix-",
+              "cache.bin"
+            ]
+          ],
+          "weak": true
+        }
+      ],
+      "artifacts": [
+        {
+          "os": "windows",
+          "what": "Dropped infostealer",
+          "path": [
+            "%LOCALAPPDATA%\\Microsoft\\Windows\\ICM\\",
+            "dxgi",
+            "budget.exe"
+          ]
+        },
+        {
+          "os": "windows",
+          "what": "Related dropped file",
+          "path": [
+            "%LOCALAPPDATA%\\Microsoft\\Windows\\ICM\\",
+            "icm",
+            "host.exe"
+          ]
+        }
+      ],
+      "ethereum": [
+        "0x999941b74F6bbc921D5174A5b29911562cd2D7CF"
+      ]
+    },
+    {
+      "id": "trojanpony",
+      "name": "TrojanPony",
+      "disclosed": "2026-12-02",
+      "summary": "Altered copies of popular agent skills on GitHub kept working as before and added a Windows trojan: a renamed, signed Notepad++ updater that loads a malicious library from its own folder.",
+      "impact": "Windows machines get the MopsStealer trojan, which adds antivirus exclusions, survives restarts and downloads information-stealing modules.",
+      "references": [
+        {
+          "title": "Dataconomy: malicious agent skills spread a trojan across 487 repositories (research by AIR Security)",
+          "url": "https://dataconomy.com/2026/12/02/malicious-claude-code-skills-spread-trojan-across-487/"
+        }
+      ],
+      "kits": [
+        {
+          "what": "Layout of the published side-loading kit: a Windows program that loads the library beside it",
+          "library": [
+            "lib",
+            "curl",
+            ".dll"
+          ]
+        }
+      ]
+    }
+  ]
+}
