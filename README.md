@@ -220,7 +220,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: aijacob/nocap@v1
+      - uses: aijacob/nocap@v1.0.0
         with:
           sarif: nocap.sarif
       - uses: github/codeql-action/upload-sarif@v3
