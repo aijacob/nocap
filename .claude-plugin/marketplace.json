@@ -1,0 +1,20 @@
+{
+  "name": "nocap",
+  "owner": {
+    "name": "Athul Iyju Jacob",
+    "url": "https://athuliyjujacob.com/"
+  },
+  "metadata": {
+    "description": "nocap: security scanner for AI agent skills, plugins and MCP servers."
+  },
+  "plugins": [
+    {
+      "name": "nocap",
+      "source": "./",
+      "description": "Vets agent skills and plugins before they touch your machine. Blocks known malware, hidden instructions and scripts that turn your agent against you.",
+      "version": "1.0.0",
+      "category": "security",
+      "keywords": ["security", "skills", "supply-chain", "prompt-injection"]
+    }
+  ]
+}

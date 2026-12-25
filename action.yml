@@ -1,0 +1,73 @@
+name: nocap
+description: Vet the agent skills and plugins in a repository. Fails the job on known malware, hidden instructions and scripts that turn a coding agent against its user.
+author: Athul Iyju Jacob
+branding:
+  icon: shield
+  color: green
+
+inputs:
+  path:
+    description: Folder, archive, owner/repo or URL to check. Several values can be given, separated by spaces.
+    required: false
+    default: "."
+  fail-on:
+    description: "Lowest severity that fails the job: critical, high, medium, low or never."
+    required: false
+    default: high
+  all:
+    description: Read every file, not only the parts an install puts in front of an agent.
+    required: false
+    default: "false"
+  sarif:
+    description: Write a SARIF file to this path, for upload to GitHub code scanning. Leave empty to skip.
+    required: false
+    default: ""
+  summary:
+    description: Add the report to the job summary.
+    required: false
+    default: "true"
+
+outputs:
+  verdict:
+    description: "pass, review or block (the worst one when several sources are checked)."
+    value: ${{ steps.run.outputs.verdict }}
+  report:
+    description: Path of the JSON report.
+    value: ${{ steps.run.outputs.report }}
+
+runs:
+  using: composite
+  steps:
+    - name: Run nocap
+      id: run
+      shell: bash
+      env:
+        NOCAP_PATH: ${{ inputs.path }}
+        NOCAP_FAIL_ON: ${{ inputs.fail-on }}
+        NOCAP_ALL: ${{ inputs.all }}
+        NOCAP_SARIF: ${{ inputs.sarif }}
+        NOCAP_SUMMARY: ${{ inputs.summary }}
+        GITHUB_TOKEN: ${{ github.token }}
+      run: |
+        set -u
+        cli="${GITHUB_ACTION_PATH}/skills/nocap/scripts/nocap.mjs"
+        report="${RUNNER_TEMP:-/tmp}/nocap-report.json"
+        read -r -a sources <<< "${NOCAP_PATH}"
+        extra=()
+        if [ "${NOCAP_ALL}" = "true" ]; then extra+=(--all); fi
+
+        # One scan, kept as JSON. The other formats are made from the same sources.
+        node "$cli" "${sources[@]}" "${extra[@]}" --json --fail-on never -o "$report"
+        echo "report=$report" >> "$GITHUB_OUTPUT"
+        verdict=$(node -e "const r=[].concat(JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')));const o=['pass','review','block'];console.log(o[Math.max(...r.map(x=>o.indexOf(x.verdict)))])" "$report")
+        echo "verdict=$verdict" >> "$GITHUB_OUTPUT"
+
+        if [ -n "${NOCAP_SARIF}" ]; then
+          node "$cli" "${sources[@]}" "${extra[@]}" --sarif --fail-on never -o "${NOCAP_SARIF}"
+        fi
+        if [ "${NOCAP_SUMMARY}" = "true" ] && [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+          node "$cli" "${sources[@]}" "${extra[@]}" --md --fail-on never >> "$GITHUB_STEP_SUMMARY"
+        fi
+
+        # Last: the readable report in the log, and the exit code that decides the job.
+        node "$cli" "${sources[@]}" "${extra[@]}" --fail-on "${NOCAP_FAIL_ON}"

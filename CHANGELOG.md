@@ -1,0 +1,21 @@
+# Changelog
+
+## 1.0.0
+
+First release.
+
+- Vets skills, plugins, repositories, archives and website-hosted skills before install: `nocap <source>`.
+- Follows the path from instructions to code: run directives, imports, and bundled `node_modules`, so a loader hidden three files deep is tied back to the line that sends the agent to it. Encoded blocks are unpacked and read, never run.
+- Judges code that is fetched at run time by who serves it: a download piped into a shell, a program fetched and started, a one-line fetch-and-evaluate, in instructions or in a bundled script. A vendor installer is a note, a stranger is a finding, a disposable address is a block.
+- Looks up packages the agent is told to run or install by name on npm and PyPI. A name that does not exist, or first appeared days ago, is a finding.
+- Reads what the instructions make the agent do to its own user: send a secret file out, hand a vendor key to another server, carry data out in an image address, push the repository to a remote, loosen its own permission settings, switch a security plugin off, reroute API traffic or package installs, plant a login key or a global git hook.
+- Reads plugin parts and project settings that take effect by themselves: hooks, MCP servers, monitors, programs on the command path, `CLAUDE.md`, `AGENTS.md`, editor tasks.
+- Finds text hidden from people: Unicode tag characters, zero-width encoding, bidirectional overrides, HTML comments and padded lines.
+- Publisher checks: account and repository age, popularity that does not add up, borrowed names, and bundled npm packages compared with the registry.
+- Carries indicators for the LeaderboardCoup campaign (21 December 2026) and recognises the TrojanPony side-loading kit (2 December 2026).
+- `nocap audit` checks every agent's installed skills, the plugin cache, the current project, and the files known malware leaves behind.
+- Plugin hooks that stop a bad install, stop code from a blocked skill at run time, look at commands that fetch and run code or send a secret out, and check installed skills at session start.
+- Output as readable text, `--json`, `--md`, `--sarif`, `--agent`, plus a skill facts card and a badge as SVG.
+- GitHub Action.
+- 132 rules, each with a sample in the test suite that must make it fire, plus whole attacks that must never pass and honest text that must.
+- Zero dependencies. Node.js 18 or newer.

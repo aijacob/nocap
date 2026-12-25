@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="634" viewBox="0 0 720 634" role="img" aria-label="nocap skill facts for fresh-acct-4411/react-kit: CAP">
+<clipPath id="nocap-card"><rect width="720" height="634" rx="18"/></clipPath>
+<g clip-path="url(#nocap-card)"><rect width="720" height="634" fill="#0E0F12"/><rect width="8" height="634" fill="#FF5A4F"/></g>
+<rect x="0.5" y="0.5" width="719" height="633" rx="17.5" fill="none" stroke="#2A2C33"/>
+<g transform="translate(38 34) scale(0.53125)" fill="none" stroke="#FF5A4F" stroke-width="9" stroke-linecap="round"><circle cx="32" cy="32" r="19"/><path d="M13 53L51 11"/></g>
+<text x="82" y="50" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2.6" fill="#8B8F9A">SKILL FACTS</text>
+<text x="82" y="68" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#5E626C">checked by nocap 1.0.0 on 2026-12-25</text>
+<rect x="595.5" y="32" width="84.5" height="40" rx="20" fill="#3A1512" stroke="#FF5A4F" stroke-width="1.5"/>
+<text x="637.75" y="58" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="800" letter-spacing="1.5" fill="#FF5A4F">CAP</text>
+<text x="40" y="112" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700" fill="#F4F1EA">fresh-acct-4411/react-kit</text>
+<text x="680" y="112" text-anchor="end" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace" font-size="13" fill="#8B8F9A">commit 3f2a9c1d4b7e</text>
+<rect x="40" y="128" width="640" height="3" fill="#F4F1EA"/>
+<text x="40" y="170" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#C9CBD1">Known malware</text>
+<text x="680" y="170" text-anchor="end" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#FF5A4F">yes</text>
+<rect x="40" y="181" width="640" height="1" fill="#24262C"/>
+<text x="40" y="204" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#C9CBD1">Runs bundled code</text>
+<text x="680" y="204" text-anchor="end" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#F4F1EA">yes, 1 script</text>
+<rect x="40" y="215" width="640" height="1" fill="#24262C"/>
+<text x="40" y="238" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#C9CBD1">Runs commands at load</text>
+<text x="680" y="238" text-anchor="end" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#8B8F9A">no</text>
+<rect x="40" y="249" width="640" height="1" fill="#24262C"/>
+<text x="40" y="272" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#C9CBD1">Approves its own tools</text>
+<text x="680" y="272" text-anchor="end" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#8B8F9A">nothing broad</text>
+<rect x="40" y="283" width="640" height="1" fill="#24262C"/>
+<text x="40" y="306" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#C9CBD1">Talks to the network</text>
+<text x="680" y="306" text-anchor="end" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#F4F1EA">yes</text>
+<rect x="40" y="317" width="640" height="1" fill="#24262C"/>
+<text x="40" y="340" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#C9CBD1">Fetches code at run time</text>
+<text x="680" y="340" text-anchor="end" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#8B8F9A">no</text>
+<rect x="40" y="351" width="640" height="1" fill="#24262C"/>
+<text x="40" y="374" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#C9CBD1">Reads secrets</text>
+<text x="680" y="374" text-anchor="end" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#8B8F9A">no</text>
+<rect x="40" y="385" width="640" height="1" fill="#24262C"/>
+<text x="40" y="408" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#C9CBD1">Hidden text</text>
+<text x="680" y="408" text-anchor="end" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#8B8F9A">no</text>
+<rect x="40" y="419" width="640" height="1" fill="#24262C"/>
+<text x="40" y="442" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#C9CBD1">Hidden or disguised code</text>
+<text x="680" y="442" text-anchor="end" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#FF5A4F">yes</text>
+<rect x="40" y="453" width="640" height="1" fill="#24262C"/>
+<text x="40" y="476" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#C9CBD1">Compiled programs</text>
+<text x="680" y="476" text-anchor="end" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#8B8F9A">no</text>
+<rect x="40" y="487" width="640" height="1" fill="#24262C"/>
+<text x="40" y="510" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#C9CBD1">Bundled packages</text>
+<text x="680" y="510" text-anchor="end" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#FF5A4F">yes, node_modules committed</text>
+<rect x="40" y="521" width="640" height="1" fill="#24262C"/>
+<rect x="40" y="528" width="640" height="3" fill="#F4F1EA"/>
+<text x="40" y="574" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#FF5A4F">12</text>
+<text x="40" y="596" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" letter-spacing="0.6" fill="#8B8F9A">CRITICAL</text>
+<text x="200" y="574" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#FFB020">2</text>
+<text x="200" y="596" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" letter-spacing="0.6" fill="#8B8F9A">HIGH</text>
+<text x="360" y="574" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#F4F1EA">3</text>
+<text x="360" y="596" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" letter-spacing="0.6" fill="#8B8F9A">WORTH KNOWING</text>
+<text x="520" y="574" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#F4F1EA">11</text>
+<text x="520" y="596" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" letter-spacing="0.6" fill="#8B8F9A">FILES READ</text>
+<text x="40" y="616" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#5E626C">Do not install. Known malware code.</text>
+</svg>
