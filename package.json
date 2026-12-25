@@ -1,5 +1,5 @@
 {
-  "name": "nocap",
+  "name": "@aijacob/nocap",
   "version": "1.0.0",
   "description": "Security scanner for AI agent skills, plugins and MCP servers. Finds malware, prompt injection and hidden instructions before you install.",
   "type": "module",
@@ -49,6 +49,9 @@
   ],
   "author": "Athul Iyju Jacob (https://athuliyjujacob.com/)",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/aijacob/nocap.git"
