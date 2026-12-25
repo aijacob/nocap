@@ -205,7 +205,7 @@ try {
       <div class="kicker">SECURITY FOR AGENT SKILLS</div>
       <h1>Fake skills are everywhere.<br><em>nocap calls cap.</em></h1>
       <div class="sub">Vets skills, plugins and repos before your coding agent runs them. One command, zero dependencies.</div>
-      <div class="cmd"><s>$</s> npx github:aijacob/nocap owner/repo</div>
+      <div class="cmd"><s>$</s> npx @aijacob/nocap owner/repo</div>
       <div class="chips"><span class="chip" style="color:${RED};border-color:${RED}">CAP</span><span class="chip" style="color:${AMBER};border-color:${AMBER}">SUS</span><span class="chip" style="color:${GREEN};border-color:${GREEN}">NO CAP</span></div>
     </div>
     <div class="right">${terminal(capText, { title: 'nocap fresh-acct-4411/react-kit', lines: 30, width: 860, fade: true, font: 13 })}</div>
@@ -249,7 +249,7 @@ try {
   .v{font-family:${MONO};font-weight:800;font-size:28px;color:${INK};background:var(--c);border-radius:12px;padding:10px 18px;white-space:nowrap}`;
   const row = (name, why, verdict, color) => `<div class="r" style="--c:${color}"><div><b>${name}</b><i>${why}</i></div><div class="v">${verdict}</div></div>`;
   const rows = row('react-kit', 'Hidden malware loader', 'CAP', '#FF5A4F') + row('deploy-helper', 'Runs a stranger\'s script', 'SUS', '#FFB224') + row('pdf-tools', 'Nothing found', 'NO CAP', GREEN);
-  await shoot(browser, page(`<div class="s">${wordmark(62, PAPER, GREEN)}<h1>Is that AI<br>skill <em>safe?</em></h1><div class="sub">Security scanner for agent skills, plugins and MCP servers. Catches malware and prompt injection before you install.</div><div class="rows">${rows}</div><div class="foot">npx github:aijacob/nocap owner/repo</div></div>`, socialCss), 'social-preview.png', { width: 1280, height: 640, scale: 1 });
+  await shoot(browser, page(`<div class="s">${wordmark(62, PAPER, GREEN)}<h1>Is that AI<br>skill <em>safe?</em></h1><div class="sub">Security scanner for agent skills, plugins and MCP servers. Catches malware and prompt injection before you install.</div><div class="rows">${rows}</div><div class="foot">npx @aijacob/nocap owner/repo</div></div>`, socialCss), 'social-preview.png', { width: 1280, height: 640, scale: 1 });
 } finally {
   await browser.close();
 }

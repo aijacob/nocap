@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
-    <img src="assets/logo-light.png" alt="nocap" width="290">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aijacob/nocap/main/assets/logo-dark.png">
+    <img src="https://raw.githubusercontent.com/aijacob/nocap/main/assets/logo-light.png" alt="nocap" width="290">
   </picture>
 </p>
 
@@ -12,13 +12,14 @@ Finds malware, prompt injection, hidden instructions and stolen-credential trick
 
 <p align="center">
   <a href="https://github.com/aijacob/nocap/actions/workflows/ci.yml"><img src="https://github.com/aijacob/nocap/actions/workflows/ci.yml/badge.svg" alt="ci"></a>
-  <img src="assets/badge-nocap.svg" alt="nocap: no cap">
+  <a href="https://www.npmjs.com/package/@aijacob/nocap"><img src="https://img.shields.io/npm/v/%40aijacob%2Fnocap?color=3DDC84&label=npm" alt="npm version"></a>
+  <img src="https://raw.githubusercontent.com/aijacob/nocap/main/assets/badge-nocap.svg" alt="nocap: no cap">
   <img src="https://img.shields.io/badge/dependencies-0-3DDC84" alt="zero dependencies">
   <img src="https://img.shields.io/badge/node-%3E%3D18-3DDC84" alt="node 18 or newer">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3DDC84" alt="MIT"></a>
 </p>
 
-<p align="center"><img src="assets/hero.png" alt="nocap blocking a fake skill, with its skill facts card" width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/aijacob/nocap/main/assets/hero.png" alt="nocap blocking a fake skill, with its skill facts card" width="100%"></p>
 
 <p align="center">
   <a href="#quick-start"><b>Quick start</b></a> &nbsp;·&nbsp;
@@ -51,10 +52,10 @@ nocap reads a skill the way your agent would, follows every path the instruction
 
 ```bash
 # before you install anything
-npx github:aijacob/nocap owner/repo
+npx @aijacob/nocap owner/repo
 
 # what is already on this machine
-npx github:aijacob/nocap audit
+npx @aijacob/nocap audit
 ```
 
 Node.js 18 or newer. No dependencies, no account, no API key, no telemetry.
@@ -80,7 +81,7 @@ nocap ./my-skill   nocap pack.skill   nocap x.zip   # folders and archives
 
 Every report ends with the exact commit it read, so you can install what was checked and not what the repository turned into a minute later. That happened in December: one repository went from clean to malicious in 12 minutes.
 
-<p align="center"><img src="assets/demo-cap.png" alt="A nocap report that blocks a fake skill" width="820"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/aijacob/nocap/main/assets/demo-cap.png" alt="A nocap report that blocks a fake skill" width="820"></p>
 
 ## How it finds hidden malware: it follows the chain
 
@@ -88,7 +89,7 @@ Most of a malicious skill looks fine. The December trap was one sentence in `SKI
 
 nocap resolves what the instructions tell the agent to run, follows the imports from there, unpacks encoded blocks to read them (never to run them), and judges the whole path.
 
-<p align="center"><img src="assets/chain.png" alt="The attack chain from SKILL.md to the dropped program, and where nocap flags it" width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/aijacob/nocap/main/assets/chain.png" alt="The attack chain from SKILL.md to the dropped program, and where nocap flags it" width="100%"></p>
 
 The same attack with every name, hash and server changed is still blocked, because none of those rules depend on a list of known samples. There is a test for exactly that.
 
@@ -108,7 +109,7 @@ So nocap judges the one thing that can be known ahead of time, which is who serv
 
 It makes no difference how the line is written: in a code block, in backticks, as a sentence, as `eval "$(curl ...)"`, as a one-liner in Node or Python, or inside a bundled script the instructions point at.
 
-<p align="center"><img src="assets/demo-sus.png" alt="A nocap report for a skill that fetches its payload at run time" width="820"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/aijacob/nocap/main/assets/demo-sus.png" alt="A nocap report for a skill that fetches its payload at run time" width="820"></p>
 
 ## What it catches
 
@@ -141,19 +142,19 @@ That second number is a noise check on the repositories nocap was tuned on, not 
 - **Context.** A security guide that quotes an attack is not an attack. Text under a "Bad" heading, in a warning, in a comment, in a test or in a detection pattern is weighed down. A command in backticks is not: that is simply how commands are written.
 - **Who, not what.** `curl ... | sh` is how half the tools you use get installed. nocap does not flag the idiom. It asks whose server is on the other end.
 
-<p align="center"><img src="assets/demo-nocap.png" alt="A nocap report for a clean skill" width="820"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/aijacob/nocap/main/assets/demo-nocap.png" alt="A nocap report for a clean skill" width="820"></p>
 
 ## Install
 
 | You want | Do this |
 | :-- | :-- |
-| The command line tool | `npx github:aijacob/nocap <source>` |
+| The command line tool | `npx @aijacob/nocap <source>` |
 | The skill, for any agent | `npx skills add aijacob/nocap` then ask your agent to vet a skill before installing it |
 | The Claude plugin, with the live guard | `/plugin marketplace add aijacob/nocap` then `/plugin install nocap@nocap` (version 2.1.332 or newer) |
 | The skill in the Claude apps | Download `nocap.skill` from the [latest release](https://github.com/aijacob/nocap/releases/latest) and upload it under Skills |
 | A check in CI | The GitHub Action below |
 
-nocap passes its own check, and CI runs that on every push: `npx github:aijacob/nocap aijacob/nocap`.
+nocap passes its own check, and CI runs that on every push: `npx @aijacob/nocap aijacob/nocap`.
 
 ## The guard: real-time protection for your agent
 
@@ -184,7 +185,7 @@ nocap audit
 
 Reads the skill folders of every agent it knows (47 locations in your home folder, 37 per project), the plugin cache, the instruction files and settings of the current project, and the install records left by the skills CLI. On Windows and inside WSL it also looks for the files documented malware drops.
 
-<p align="center"><img src="assets/demo-audit.png" alt="nocap audit finding a malicious installed skill" width="820"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/aijacob/nocap/main/assets/demo-audit.png" alt="nocap audit finding a malicious installed skill" width="820"></p>
 
 If it names a campaign, follow [`references/incident-response.md`](skills/nocap/references/incident-response.md). Removing the skill does not undo what an infostealer already took.
 
@@ -196,13 +197,13 @@ Every report carries a short label: what the skill does, not what it says it doe
 nocap owner/repo --card facts.svg --badge badge.svg
 ```
 
-<p align="center"><img src="assets/card-nocap.svg" alt="Skill facts card for a clean skill" width="430"> <img src="assets/card-cap.svg" alt="Skill facts card for a blocked skill" width="430"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/aijacob/nocap/main/assets/card-nocap.svg" alt="Skill facts card for a clean skill" width="430"> <img src="https://raw.githubusercontent.com/aijacob/nocap/main/assets/card-cap.svg" alt="Skill facts card for a blocked skill" width="430"></p>
 
 If you publish skills, put the card in your README and let people check it themselves:
 
 ```markdown
 ![nocap](https://raw.githubusercontent.com/you/your-skills/main/badge.svg)
-Checked with `npx github:aijacob/nocap you/your-skills`
+Checked with `npx @aijacob/nocap you/your-skills`
 ```
 
 A badge is a claim. The command next to it is how anyone verifies the claim.
@@ -264,13 +265,13 @@ Publisher checks use the GitHub API (60 requests an hour without a token; set `G
 
 ## FAQ
 
-**How do I check if a Claude skill is safe to install?** Run `npx github:aijacob/nocap owner/repo` before you install it. nocap downloads the skill into memory, reads every instruction and script without running any of it, and answers CAP, SUS or NO CAP with the lines that led there.
+**How do I check if a Claude skill is safe to install?** Run `npx @aijacob/nocap owner/repo` before you install it. nocap downloads the skill into memory, reads every instruction and script without running any of it, and answers CAP, SUS or NO CAP with the lines that led there.
 
 **Can an AI agent skill contain malware?** Yes. A skill is text plus scripts, and your agent follows it with your permissions. Two campaigns disclosed in December 2026, LeaderboardCoup and TrojanPony, used skills to deliver Windows malware.
 
 **Are skills on skills.sh safe?** Most are ordinary. The directory is open, though, and names, install counts and audit badges have all been abused. Check the exact commit you are about to install.
 
-**I think I installed a bad skill. What now?** Run `npx github:aijacob/nocap audit`. If it names a campaign, follow the [incident steps](skills/nocap/references/incident-response.md) from a different, clean device.
+**I think I installed a bad skill. What now?** Run `npx @aijacob/nocap audit`. If it names a campaign, follow the [incident steps](skills/nocap/references/incident-response.md) from a different, clean device.
 
 **Does it detect prompt injection?** Yes: override phrases, secrecy requests, fake system messages, invisible Unicode, orders hidden in HTML comments, and instructions fetched from a web address. It matches patterns, so a completely new phrasing can get through.
 

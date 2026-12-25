@@ -16,6 +16,6 @@ First release.
 - `nocap audit` checks every agent's installed skills, the plugin cache, the current project, and the files known malware leaves behind.
 - Plugin hooks that stop a bad install, stop code from a blocked skill at run time, look at commands that fetch and run code or send a secret out, and check installed skills at session start.
 - Output as readable text, `--json`, `--md`, `--sarif`, `--agent`, plus a skill facts card and a badge as SVG.
-- GitHub Action.
+- GitHub Action, and the npm package `@aijacob/nocap`.
 - 132 rules, each with a sample in the test suite that must make it fire, plus whole attacks that must never pass and honest text that must.
 - Zero dependencies. Node.js 18 or newer.
