@@ -1,5 +1,5 @@
-name: nocap
-description: Vet the agent skills and plugins in a repository. Fails the job on known malware, hidden instructions and scripts that turn a coding agent against its user.
+name: nocap agent skill scanner
+description: Scan agent skills and plugins for malware, prompt injection and hidden instructions. Zero dependencies.
 author: Athul Iyju Jacob
 branding:
   icon: shield
