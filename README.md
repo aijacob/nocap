@@ -150,7 +150,7 @@ That second number is a noise check on the repositories nocap was tuned on, not 
 | The command line tool | `npx github:aijacob/nocap <source>` |
 | The skill, for any agent | `npx skills add aijacob/nocap` then ask your agent to vet a skill before installing it |
 | The Claude plugin, with the live guard | `/plugin marketplace add aijacob/nocap` then `/plugin install nocap@nocap` (version 2.1.332 or newer) |
-| The skill in the Claude apps | Download this repository, zip the `skills/nocap` folder and upload it under Skills |
+| The skill in the Claude apps | Download `nocap.skill` from the [latest release](https://github.com/aijacob/nocap/releases/latest) and upload it under Skills |
 | A check in CI | The GitHub Action below |
 
 nocap passes its own check, and CI runs that on every push: `npx github:aijacob/nocap aijacob/nocap`.
@@ -220,7 +220,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: aijacob/nocap@main
+      - uses: aijacob/nocap@v1
         with:
           sarif: nocap.sarif
       - uses: github/codeql-action/upload-sarif@v3
