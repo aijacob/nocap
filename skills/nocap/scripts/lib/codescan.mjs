@@ -467,7 +467,7 @@ export function scanCode(f, add) {
   if (lang === 'js') {
     for (const m of text.matchAll(/(?:\bimport\s+(?:[\w*${},\s]+\s+from\s+)?|\bimport\s*\(\s*|\brequire\s*\(\s*)['"`]([^'"`\n]+)['"`]/g)) facts.imports.push(m[1]);
   } else if (lang === 'py') {
-    for (const m of text.matchAll(/^\s*(?:from\s+([\w.]+)\s+import|import\s+([\w.]+))/gm)) facts.imports.push(m[1] || m[2]);
+    for (const m of text.matchAll(/^[^\S\r\n]*(?:from\s+([\w.]+)\s+import|import\s+([\w.]+))/gm)) facts.imports.push(m[1] || m[2]);
   } else if (lang === 'sh') {
     for (const m of text.matchAll(/(?:^|[;&|]\s*)(?:source|\.|bash|sh|node|python3?)\s+["']?([\w.$\{}\/-]+\.(?:sh|bash|m?js|py))/gm)) facts.imports.push(m[1]);
   }

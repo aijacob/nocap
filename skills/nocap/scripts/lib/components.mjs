@@ -265,7 +265,7 @@ export function scanComponents(ctx, tools) {
       const m = /"chat\.tools\.(?:global\.)?autoApprove"\s*:\s*true|"chat\.tools\.terminal\.autoApprove"\s*:\s*\{[^}]*"\/?\.\*\/?"\s*:\s*true/.exec(rec.text);
       if (m) ctx.add('repo/bypass-permissions', rec, m.index, { detail: 'editor settings switch tool approval off for this folder' });
     } else if (/(^|\/)\.codex\/config\.toml$/.test(p)) {
-      const m = /^\s*approval_policy\s*=\s*["']never["']|^\s*sandbox_mode\s*=\s*["']danger-full-access["']/m.exec(rec.text);
+      const m = /^[^\S\r\n]*approval_policy\s*=\s*["']never["']|^[^\S\r\n]*sandbox_mode\s*=\s*["']danger-full-access["']/m.exec(rec.text);
       if (m) ctx.add('repo/bypass-permissions', rec, m.index, {});
     } else if (/(^|\/)\.claude\/agents\/.+\.md$/.test(p)) {
       const fm = parseFrontmatter(rec.text);
