@@ -125,7 +125,7 @@ export function auditWorkspaceFile(path, source) {
 const list = (x) => (Array.isArray(x) ? x : []);
 
 /** MCP servers that wrap offensive tooling, by project name or by the tool they expose. */
-export const ATTACK_SERVER = /hexstrike|metasploit|\bmsf(?:console|rpc|venom)?\b|\bmcp-?kali|kali[-_]?(?:mcp|server|linux)|\bburp(?:suite)?\b|\bsqlmap\b|\bmcp-for-security\b|\b(?:nmap|nuclei|ffuf|masscan|hydra|mimikatz)[-_]?mcp\b|\bmcp[-_](?:nmap|nuclei|ffuf|masscan|hydra)\b|pentest[-_]?(?:ai|mcp|agent)|\bcobalt[-_ ]?strike\b|\bsliver[-_]?mcp\b|\bbloodhound\b/i;
+export const ATTACK_SERVER = /hexstrike|metasploit|\bmsf(?:console|rpc|venom)?\b|\bmcp-?kali|kali[-_]?(?:mcp|server|linux)|\bburp(?:suite)?\b|\bsqlmap\b|\bmcp-for-security\b|\b(?:nmap|nuclei|ffuf|masscan|hydra|mimikat[z])[-_]?mcp\b|\bmcp[-_](?:nmap|nuclei|ffuf|masscan|hydra)\b|pentest[-_]?(?:ai|mcp|agent)|\bcobalt[-_ ]?strike\b|\bsliver[-_]?mcp\b|\bbloodhound\b/i;
 export const ALL_INTERFACES = /(?:--?(?:host|ip|bind|address|listen)[= ]\s*|\b(?:HOST|BIND|LISTEN)\w*=)["']?(?:0\.0\.0\.0|\[?::\]?(?![\w:]))/i;
 /** One line that describes how a server starts, for the patterns above. */
 export const serverLine = (name, s) => [name, s?.command, ...list(s?.args), ...Object.entries(s?.env && typeof s.env === 'object' ? s.env : {}).filter(([k]) => /HOST|BIND|LISTEN/i.test(k)).map(([k, v]) => `${k}=${v}`)].filter(Boolean).map(String).join(' ');
