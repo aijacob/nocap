@@ -319,7 +319,7 @@ async function fetchRepoArchive(spec, origin, net) {
 // Files worth reading when a repository is too big to download whole: skill
 // folders, plugin parts, and whatever an agent loads by itself.
 const SPARSE_KEEP =
-  /(^|\/)(CLAUDE(\.local)?\.md|AGENTS(\.override)?\.md|GEMINI\.md|\.cursorrules|\.windsurfrules|\.clinerules|\.goosehints|\.mcp\.json|\.lsp\.json)$|^README(\.[a-z-]+)?\.md$|(^|\/)(\.claude|\.claude-plugin|\.cursor|\.vscode|\.codex|\.gemini|\.github\/instructions)\/|(^|\/)\.github\/copilot-instructions\.md$|^(hooks|commands|agents|monitors|bin|output-styles)\//i;
+  /(^|\/)(CLAUDE(\.local)?\.md|AGENTS(\.override)?\.md|GEMINI\.md|\.cursorrules|\.windsurfrules|\.clinerules|\.goosehints|\.mcp\.json|\.lsp\.json)$|^README(\.[a-z-]+)?\.md$|(^|\/)(\.claude|\.claude-plugin|\.cursor|\.vscode|\.codex|\.gemini|\.github\/instructions)\/|(^|\/)\.github\/copilot-instructions\.md$|(^|\/)(\.devcontainer\/|\.devcontainer\.json$)|^package\.json$|(^|\/)(setup_bun|bun_environment)\.js$|^(hooks|commands|agents|monitors|bin|output-styles)\//i;
 
 /**
  * For repositories too large to fetch as one archive: list the tree through

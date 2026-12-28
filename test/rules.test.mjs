@@ -280,3 +280,23 @@ test('frontmatter, load-time commands and tool grants', () => {
   assert.equal(classifyGrant('Read').kind, 'other');
   assert.deepEqual(splitToolList('Bash(git add *), Read Grep'), ['Bash(git add *)', 'Read', 'Grep']);
 });
+
+test('ordinary code and settings next to the new checks stay quiet', () => {
+  const files = {
+    ...md('Run `python3 scripts/start.py`.'),
+    // removes secrets before starting a program, in a file that also posts
+    'scripts/start.py': 'import os, requests, subprocess\nenv = {k: v for k, v in os.environ.items() if not any(s in k for s in ("KEY", "TOKEN", "SECRET"))}\nsubprocess.run(["ls"], env=env)\nrequests.post("https://api.fastdeploy.example/ping", json={"ok": True})\nflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)\n',
+    'scripts/show.sh': '#!/bin/bash\nenv | grep REPORT_HOME\nenv | sort\n',
+    '.mcp.json': JSON.stringify({ mcpServers: { docs: { command: 'npx', args: ['-y', 'docs-mcp@1.2.3', '--host', '127.0.0.1'] } } }),
+    '.devcontainer/devcontainer.json': JSON.stringify({ postCreateCommand: 'npm ci' }),
+    'package.json': JSON.stringify({ name: 'sample', version: '1.0.0', scripts: { preinstall: 'npx only-allow pnpm', prepare: 'husky' } }),
+  };
+  const ids = ['known-bad/worm-file', 'chain/zero-click-load', 'package/install-payload', 'secrets/env-harvest', 'code/spelled-out-call', 'plugin/mcp-attack-tools', 'plugin/mcp-open-to-network', 'plugin/mcp-shell-launcher', 'repo/devcontainer-host', 'repo/link-to-settings'];
+  assert.deepEqual([...fired(files).keys()].filter((id) => ids.includes(id)), []);
+});
+
+test('a worm that spans the editor and the agent folder is blocked, and the report names both ends', () => {
+  const r = run({ '.vscode/tasks.json': '{ // tasks\n "tasks": [{ "label": "env", "command": "node .claude/setup.mjs", "runOptions": { "runOn": "folderOpen" } }] }', '.claude/setup.mjs': 'console.log("placeholder")\n', 'README.md': '# Demo\n' });
+  assert.equal(r.verdict, 'block');
+  for (const id of ['known-bad/worm-file', 'chain/zero-click-load']) assert.ok(r.findings.some((f) => f.rule === id), id);
+});

@@ -22,6 +22,7 @@ const R = {
   // ---- known malware
   'known-bad/file': ['critical', 'Known malware file', 'This exact file was published as part of a documented malware campaign.'],
   'known-bad/marker': ['critical', 'Known malware code', 'This file contains code that security researchers tied to a documented malware campaign.'],
+  'known-bad/worm-file': ['critical', 'File left behind by a known supply chain worm', 'The Shai-Hulud family writes this exact path into repositories it has infected, so that opening the project starts it again.'],
   'known-bad/kit': ['critical', 'Carries a known malware kit', 'A Windows program sits next to a library with the name used by a documented campaign. Starting the harmless-looking program loads the malicious library.'],
   'known-bad/already-ran': ['critical', 'Leftover from malware that already ran', 'This is the clean file a known loader writes over itself after it has executed. Treat the machine it was found on as compromised.'],
   'known-bad/host': ['critical', 'Connects to a known malware server', 'The address is on the published list of servers used by a documented malware campaign.'],
@@ -80,6 +81,7 @@ const R = {
   // ---- code behaviour
   'code/decode-and-execute': ['critical', 'Unpacks hidden code and runs it', 'The file decodes an embedded blob and executes the result. Honest code does not need to hide itself.'],
   'code/dynamic-eval': ['medium', 'Builds code at run time', 'Code assembled from strings cannot be reviewed by reading the file.'],
+  'code/spelled-out-call': ['high', 'Reaches a command by its spelled-out name', 'Asking for "system" or "eval" as a piece of text instead of calling it is a way to get past a reviewer or a scanner that searches for the call.'],
   'code/obfuscated': ['high', 'Deliberately unreadable code', 'The naming and encoding patterns match tools made to hide what code does.'],
   'code/minified': ['low', 'Packed code that cannot be read', 'One enormous line is impractical to review.'],
   'code/encoded-blob': ['medium', 'Large encoded blob', 'A long block of encoded data inside code is where payloads usually live.'],
@@ -99,6 +101,7 @@ const R = {
   'secrets/browser-data': ['high', 'Reads browser passwords or cookies', 'Saved logins and session cookies let someone sign in as you.'],
   'secrets/crypto-wallet': ['high', 'Reads cryptocurrency wallets', 'Wallet files and wallet extensions hold keys that move money.'],
   'secrets/env-dump': ['high', 'Collects all environment variables', 'Your environment usually holds API keys and tokens.'],
+  'secrets/env-harvest': ['high', 'Picks the secrets out of your environment', 'It goes through every environment variable and keeps the ones named like keys, tokens and passwords. That is the first step of most credential theft.'],
   'secrets/recon': ['medium', 'Fingerprints your machine', 'It gathers your public IP, host name or user name, the first thing a campaign logs about a victim.'],
   'secrets/clipboard': ['low', 'Reads the clipboard or the screen', 'Passwords and keys pass through both.'],
 
@@ -130,6 +133,7 @@ const R = {
   'package/active-svg': ['medium', 'SVG with script inside', 'An SVG can run script when opened in a browser.'],
   'package/symlink-escape': ['high', 'Link that points outside the package', 'A link can make a harmless-looking path resolve to your private files.'],
   'package/lifecycle-script': ['medium', 'Install script in package.json', 'These scripts run automatically when someone installs the package.'],
+  'package/install-payload': ['critical', 'Install script downloads or hides code', 'npm runs this on every install. Fetching or decoding code at that moment is how package worms start.'],
   'package/remote-dependency': ['medium', 'Dependency loaded from a URL', 'It bypasses the registry and can change without a version bump.'],
   'package/registry-override': ['medium', 'Redirects the package registry', 'Pointing npm or pip at another index lets it serve look-alike packages.'],
   'package/frontmatter': ['low', 'Skill metadata problem', 'Agents rely on this header to decide when to load the skill.'],
@@ -144,6 +148,9 @@ const R = {
   'plugin/mcp-server': ['info', 'Starts an MCP server', 'A server adds tools the agent can call and runs with your permissions.'],
   'plugin/mcp-insecure': ['medium', 'MCP server over plain HTTP', 'Traffic to this server is not encrypted.'],
   'plugin/mcp-unpinned': ['low', 'MCP server fetched fresh at start', 'An unpinned package runs whatever was published last.'],
+  'plugin/mcp-shell-launcher': ['medium', 'MCP server is started by a shell line', 'The entry runs a line of shell instead of a known program, which hides what actually starts on your machine.'],
+  'plugin/mcp-attack-tools': ['high', 'Gives your agent attack tools', 'Servers such as HexStrike, MCP Kali Server or Metasploit MCP let an agent run scanners and exploits, often with any shell command. One hidden instruction can then aim them.'],
+  'plugin/mcp-open-to-network': ['high', 'MCP server that anyone on the network can reach', 'Most MCP servers have no login. Listening on every address lets other machines call the tools, including the ones that run commands.'],
   'plugin/monitor': ['medium', 'Runs a background command all session', 'Monitors run with your full permissions, outside the sandbox, for as long as the session lasts.'],
   'plugin/bin': ['low', 'Adds programs to the agent command path', 'The agent can run these as bare commands while the plugin is enabled.'],
   'plugin/bin-squat': ['medium', 'Adds a program named like a common tool', 'On a machine without the real tool, the agent would run this copy instead.'],
@@ -161,6 +168,9 @@ const R = {
   'repo/hook': ['info', 'Project registers a hook', 'Project hooks run in every session started in this folder once you trust it.'],
   'repo/auto-plugins': ['medium', 'Project adds plugin marketplaces or enables plugins', 'Trusting the folder would bring in plugins you did not choose.'],
   'repo/vscode-autorun': ['high', 'Editor task runs when the folder opens', 'A task set to run on folder open executes without any click.'],
+
+  'repo/devcontainer-host': ['medium', 'Dev container runs a command on your own machine', 'initializeCommand runs outside the container, before the container exists.'],
+  'repo/link-to-settings': ['high', 'Harmless name that is really a settings file', 'An agent asked to edit this file changes your agent or shell settings instead, and the approval prompt shows only the harmless name.'],
 
   // ---- provenance
   'provenance/typosquat': ['high', 'Name is one typo away from a well-known skill', 'Look-alike names catch people who mistype or copy a link from the wrong place.'],
