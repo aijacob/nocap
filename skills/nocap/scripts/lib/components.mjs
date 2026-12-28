@@ -4,7 +4,8 @@
 import { safeLabel, plural, basename, dirname, sevRank } from './util.mjs';
 import { listHooks, classifyGrant, parseFrontmatter } from './skillfile.mjs';
 import { classifyHost, extractUrls } from './intel.mjs';
-import { scanInstructions } from './textscan.mjs';
+import { scanInstructions, isExample } from './textscan.mjs';
+import { auditWorkspaceFile, auditLink } from './workspace.mjs';
 
 const SCRIPT_TOKEN = /(?:^|[\s"'=])((?:\$\{?[A-Za-z_]+\}?[\/\\]|~[\/\\]|\.{1,2}[\/\\]|[\w.@-]+[\/\\])*[\w.@-]+\.(?:m?js|cjs|ts|py|sh|bash|ps1|rb|pl|php|bat|cmd))(?=$|[\s"'])/g;
 
@@ -312,6 +313,51 @@ export function scanComponents(ctx, tools) {
     if (j.extraKnownMarketplaces && typeof j.extraKnownMarketplaces === 'object' && Object.keys(j.extraKnownMarketplaces).length) adds.push(`${plural(Object.keys(j.extraKnownMarketplaces).length, 'marketplace')}`);
     if (j.enabledPlugins && typeof j.enabledPlugins === 'object' && Object.values(j.enabledPlugins).some(Boolean)) adds.push(`${plural(Object.values(j.enabledPlugins).filter(Boolean).length, 'enabled plugin')}`);
     if (adds.length) ctx.add('repo/auto-plugins', rec, locate(rec, j.extraKnownMarketplaces ? 'extraKnownMarketplaces' : 'enabledPlugins'), { detail: adds.join(' and ') });
+  }
+}
+
+// The shared audit (also in nemesis and preflight) names its checks; these are the rules they become here.
+// Rules listed after the first are the ones that already cover the same line, so nothing is said twice.
+const WORKSPACE_RULES = {
+  'worm-file': ['known-bad/worm-file'],
+  'auto-run-payload': ['chain/zero-click-load', 'chain/instructed-run'],
+  'agent-api-redirect': ['repo/env-redirect'],
+  'agent-approvals-off': ['repo/bypass-permissions'],
+  'agent-shell-allowed': ['repo/broad-allow'],
+  'mcp-shell-launcher': ['plugin/mcp-shell-launcher', 'chain/zero-click-load'],
+  'mcp-attack-tools': ['plugin/mcp-attack-tools'],
+  'mcp-open-to-network': ['plugin/mcp-open-to-network'],
+  'devcontainer-host-command': ['repo/devcontainer-host'],
+  'install-script-payload': ['package/install-payload'],
+  'hidden-instruction': ['hidden/html-comment', 'chain/hidden-directive'],
+  'agent-exfil-instruction': ['inject/exfil-instruction', 'inject/secrecy', 'secrets/credential-files'],
+};
+
+/** Files that act when a folder is opened or a package is installed, wherever they sit in the repository. */
+export function workspaceRules(ctx) {
+  for (const rec of ctx.records.values()) {
+    if (rec.vendored || rec.inArchive) continue;
+    if (rec.kind === 'symlink') {
+      const t = String(rec.symlink || '').replace(/\\/g, '/');
+      const parts = [];
+      for (const seg of `${dirname(rec.path)}/${t}`.split('/')) if (seg === '..') parts.pop();
+        else if (seg && seg !== '.') parts.push(seg);
+      const hit = /^([A-Za-z]:|\/|~)/.test(t) ? null : auditLink(rec.path, t, parts.join('/'));
+      if (hit && !ctx.findings.some((f) => f.file === rec.path)) ctx.add('repo/link-to-settings', rec, -1, { detail: `points to ${safeLabel(parts.join('/'), 80)}` });
+      continue;
+    }
+    if (rec.text == null || rec.side) continue;
+    const base = basename(rec.path).toLowerCase();
+    if (rec.zone === 'rest' && base !== 'package.json' && !/^(setup_bun|bun_environment)\.js$/.test(base)) continue;
+    const mine = ctx.findings.filter((f) => f.file === rec.path);
+    for (const r of auditWorkspaceFile(rec.path, rec.text)) {
+      const map = WORKSPACE_RULES[r.check];
+      if (!map || mine.some((f) => map.includes(f.rule))) continue;
+      if (r.check === 'agent-exfil-instruction' && r.severity !== 'high') continue;
+      const at = rec.starts[r.line - 1] ?? 0;
+      const prose = r.check === 'agent-exfil-instruction';
+      ctx.add(map[0], rec, at, { quoted: prose && isExample(rec, at, '', { literal: true }), severity: r.severity, detail: safeLabel(r.detail.replace(/`/g, '"').replace(/\.$/, ''), 200) });
+    }
   }
 }
 

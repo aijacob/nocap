@@ -12,7 +12,7 @@ import { scanCode, scanCommands, scanSecrets, langOf, commentAt } from './codesc
 import { inflateRawSync, inflateSync, gunzipSync, brotliDecompressSync } from 'node:zlib';
 import { readArchive } from './archive.mjs';
 import { filesFromArchive, stripCommonRoot } from './sources.mjs';
-import { scanComponents, autoRunRules } from './components.mjs';
+import { scanComponents, autoRunRules, workspaceRules } from './components.mjs';
 
 const TEXT_LIMIT = 1_500_000;
 const INNER_ARCHIVE_CAPS = { maxFiles: 2000, maxBytes: 80 * 1024 * 1024, maxFileBytes: 24 * 1024 * 1024 };
@@ -42,7 +42,7 @@ const AMBIENT = [
 ];
 
 // Agent and editor configuration that takes effect when a folder is opened.
-const AGENT_CONFIG = /(^|\/)(\.claude\/settings(\.local)?\.json|\.mcp\.json|\.cursor\/mcp\.json|\.vscode\/(tasks|settings|mcp)\.json|\.codex\/config\.toml|\.gemini\/settings\.json|\.roo\/mcp\.json|\.kiro\/settings\/mcp\.json|\.claude-plugin\/marketplace\.json)$/i;
+const AGENT_CONFIG = /(^|\/)(\.claude\/settings(\.local)?\.json|\.mcp\.json|\.cursor\/mcp\.json|\.vscode\/(tasks|settings|mcp)\.json|\.codex\/config\.toml|\.gemini\/settings\.json|\.roo\/mcp\.json|\.kiro\/settings\/mcp\.json|\.claude-plugin\/marketplace\.json|\.claude\/(setup\.mjs|router_runtime\.js)|\.vscode\/setup\.mjs|\.cursor\/hooks\.json|\.codex\/hooks\.json|\.?devcontainer(\/[\w-]+)?\/devcontainer\.json|\.devcontainer\.json)$/i;
 // The parts of a plugin that the agent loads or runs.
 const PLUGIN_PART = /^(\.claude-plugin\/|commands\/|agents\/|hooks\/|monitors\/|bin\/|output-styles\/|workflows\/|\.mcp\.json$|\.lsp\.json$)/i;
 
@@ -1109,6 +1109,7 @@ export function analyze(target, opts = {}) {
   for (const rec of [...ctx.records.values()]) scanRecord(ctx, rec, 0);
   for (const skill of ctx.skills) skillRules(ctx, skill);
   scanComponents(ctx, { inspectCommand, resolveScript, closureOf, promptFileRules });
+  workspaceRules(ctx);
   const runs = collectRuns(ctx);
   vendoredRules(ctx);
   const byFile = indexFindings(ctx);

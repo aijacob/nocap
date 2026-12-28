@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Finds what the supply chain worms of 2026 leave behind: the files the Shai-Hulud family writes into repositories, tasks, hooks and MCP entries that start a script from another tool's folder, and install scripts that download or decode code. These are read wherever they sit in the repository, not only inside a skill.
+- MCP servers: a server that hands the agent attack tools (HexStrike, MCP Kali Server, Metasploit MCP and similar), one that listens on every network address, one started through a line of shell.
+- Dev containers that run a command on your own machine, and links with a harmless name that lead to a settings file.
+- `secrets/env-harvest`: code that goes through every environment variable, keeps the ones named like secrets, and sends data out. The shell form (`env | grep` for tokens into a file or a request) is covered too. Code that removes secrets before starting a program is left alone.
+- `code/spelled-out-call`: `getattr(os, "system")`, `__builtins__["exec"]`, `require('child_' + 'process')` and the like, used to get past a search for the call.
+- Text that asks the agent to repeat a token or an authorization header in its answer.
+- 141 rules. Compared with 1.0.0 on 38 security tools, skill packs and web apps, the new checks changed the verdict of two: MCP Kali Server and the Burp Suite MCP plugin, both because they give an agent attack tools.
+
 ## 1.0.0
 
 First release.

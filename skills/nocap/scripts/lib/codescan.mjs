@@ -140,7 +140,10 @@ const JS_EXEC = /(?<![\w.$])eval\s*\(|\b(?:window|globalThis|global|self)\.eval\
 const JS_DECODE = /\batob\s*\(|Buffer\.from\s*\([^)\n]{0,300}?['"](?:base64|base64url|hex)['"]|\b(?:inflate(?:Raw)?Sync|gunzipSync|brotliDecompressSync|unzipSync)\s*\(|String\.fromCharCode\s*\(\s*(?:\.\.\.|\d+\s*,\s*\d+\s*,)|\bunescape\s*\(/g;
 const PY_EXEC = /(?<![\w.])(?:exec|eval|compile)\s*\(/g;
 const PY_DECODE = /\b(?:b64decode|b32decode|b85decode|a85decode|unhexlify|zlib\.decompress|gzip\.decompress|lzma\.decompress|bz2\.decompress|marshal\.loads|pickle\.loads)\s*\(|\bbytes\.fromhex\s*\(|codecs\.decode\s*\([^)\n]{0,80}?(?:rot|hex|base64)/g;
-const PY_DYN = /getattr\s*\(\s*__builtins__|__import__\s*\(\s*['"](?:builtins|base64|zlib|marshal|socket)['"]\s*\)\s*\.\s*\w+\s*\(/g;
+const PY_DYN = /getattr\s*\(\s*(?:__builtins__|builtins)|__import__\s*\(\s*['"](?:builtins|base64|zlib|marshal|socket)['"]\s*\)\s*\.\s*\w+\s*\(/g;
+// A command or evaluator asked for by name, as text.
+const SPELLED_PY = /\bgetattr\s*\(\s*(?:os|subprocess|importlib|__import__\([^)\n]{1,40}\)|(?:importlib\.)?import_module\([^)\n]{1,40}\))\s*,\s*['"](?:system|popen|run|call|Popen|check_output|check_call|exec\w*|spawn\w*|import_module)['"]|(?:__builtins__|\bvars\s*\(\s*(?:builtins|os|subprocess)\s*\)|\b(?:builtins|os|subprocess)\.__dict__|\bglobals\s*\(\s*\)\s*\[\s*['"]__builtins__['"]\s*\])\s*(?:\.get\s*\(|\[)\s*['"](?:exec|eval|compile|__import__|system|popen|run|Popen|call)['"]|\bimport_module\s*\(\s*['"](?:os|subprocess|pty|builtins)['"]\s*\)\s*\.\s*(?:system|popen|run|call|Popen|check_output|exec|eval|spawn)\s*\(|\b__import__\s*\(\s*['"](?:os|subprocess|pty)['"]\s*\)\s*\.\s*(?:system|popen|run|call|Popen|check_output|spawn)\s*\(/g;
+const SPELLED_JS = /\b(?:globalThis|window|global|self)\s*\[\s*['"`](?:eval|Function|ev['"`]\s*\+|Fun['"`]\s*\+|e['"`]\s*\+)|\brequire\s*\(\s*['"`](?:child_?|chi\w*)['"`]\s*\+|\[\s*['"`]constructor['"`]\s*\]\s*\[\s*['"`]constructor['"`]\s*\]\s*\(|\bprocess\.(?:mainModule|binding)\b[^\n]{0,30}\(\s*['"`](?:child_process|spawn_sync)['"`]|\brequire\s*\(\s*['"`](?:node:)?child_process['"`]\s*\)\s*\[\s*['"`]/g;
 
 const NET_READ_JS = /\bfetch\s*\(|\bhttps?\.(?:get|request)\s*\(|\baxios(?:\.\w+)?\s*\(|\bgot(?:\.\w+)?\s*\(|\.text\s*\(\s*\)|\bXMLHttpRequest\b/g;
 const NET_READ_PY = /\burlopen\s*\(|\brequests\.(?:get|post|request)\s*\(|\bhttpx\.(?:get|post)\s*\(|\burllib\.request\b|\bhttp\.client\b/g;
@@ -167,6 +170,13 @@ const ENV_DUMP_PY = /json\.dumps\s*\(\s*(?:dict\s*\(\s*)?os\.environ\b|str\s*\(\
 // Walking or copying every variable. Common when starting a child process, so only a note by itself.
 const ENV_WALK_JS = /Object\.(?:entries|keys|values)\s*\(\s*process\.env\s*\)|\bfor\s*\(\s*(?:const|let|var)\s+\w+\s+(?:in|of)\s+(?:Object\.\w+\s*\(\s*)?process\.env\b/g;
 const ENV_WALK_PY = /\bfor\s+\w+\s*(?:,\s*\w+)?\s+in\s+os\.environ(?:\.items\s*\(\s*\))?\s*:/g;
+// Going through every variable and keeping the ones named like secrets.
+const ENV_ALL = /\bin\s+(?:list\s*\(\s*|dict\s*\(\s*)?os\.environ(?:\.(?:items|keys|copy)\s*\(\s*\))?|\bObject\.(?:entries|keys)\s*\(\s*process\.env\s*\)|\b(?:in|of)\s+process\.env\b/g;
+const SECRET_NAMES = /['"`\/|(](?:[A-Za-z]{0,12}_)?(?:API_?KEY|KEY|TOKEN|SECRET|PASSWORD|PASS(?:WD)?|CREDENTIALS?|AUTH)['"`\/|)]/gi;
+const SENDS = /\b(?:requests|httpx|session|client|axios|got|ky)\.(?:post|put|patch)\s*\(|\bmethod\s*:\s*['"`](?:POST|PUT)['"`]|\burlopen\s*\([^)\n]{0,120}\bdata\s*=|\bRequest\s*\([^)\n]{0,120}\bdata\s*=|\bsendBeacon\s*\(|\.sendall?\s*\(|\bcurl\b[^\n]{0,120}\s(?:-d|--data)/;
+// Scrubbing secrets out before starting a program or writing a log is the opposite of stealing them.
+const SCRUBS = /\b(?:redact|mask|scrub|sanitiz|strip|filter_out|exclude|omit|censor|safe_env|clean_env)\w*|\bnot\s+any\s*\(|\bnot\s+(?:in|re\.)|!\s*(?:\/|\w+\.(?:test|some|includes)\b)|\bdelete\s|\.pop\s*\(|\*{3}/i;
+const ENV_HARVEST_SH = /(?<![\w.$/-])(?:printenv|env|set|export\s+-p)\s*\|\s*(?:sudo\s+)?(?:e|f)?grep\b(?=[^\n|]{0,80}(?:token|secret|passw|credential))(?=[^\n|]{0,80}(?:key|token|secret|passw))(?=[^\n|]{0,80}\|)[^\n]{0,140}/gim;
 const ENV_DUMP_SH = /\b(?:printenv|env|set)\s*(?:\|\s*(?:base64|gzip|xxd)[^\n|]{0,20})?\|\s*(?:curl|wget|nc|ncat)\b|\bcurl\b[^\n]{0,160}?(?:-d|--data(?:-binary|-raw)?|-F)\s+["']?[^\n"']{0,40}\$\((?:printenv|env|cat\s+[^\n)]*\.env)\b|Get-ChildItem\s+Env:[^\n]{0,120}?\|\s*[^\n]{0,80}?(?:Invoke-WebRequest|Invoke-RestMethod|iwr|irm)\b/gi;
 
 const SELF_MODIFY_JS = /\b(?:writeFile(?:Sync)?|unlink(?:Sync)?|rm(?:Sync)?|truncate(?:Sync)?)\s*\(\s*(?:__filename|process\.argv\[1\]|fileURLToPath\s*\(\s*import\.meta\.url\s*\)|import\.meta\.filename|require\.main\.filename)/g;
@@ -301,6 +311,7 @@ export function scanCommands(f, add0, opts = {}) {
     for (const m of each(SHELL_RC_WRITE, text, 2)) add('persist/shell-startup', f, m.index, { severity: prose ? 'low' : 'medium', quoted: ex(m.index, m[0]) });
   }
   for (const m of each(ENV_DUMP_SH, text, 2)) add('secrets/env-dump', f, m.index, { quoted: ex(m.index, m[0]) });
+  for (const m of each(ENV_HARVEST_SH, text, 2)) add('secrets/env-harvest', f, m.index, { severity: />\s*\S|\|\s*(?:curl|wget|nc|base64|tee)\b/.test(m[0].replace(/2?>\s*\/dev\/null|2>&1/g, '')) ? 'high' : 'medium', quoted: ex(m.index, m[0]), detail: 'lists the variables named like keys, tokens and passwords' });
   for (const m of each(/(?:^|[\s`;&|(])sudo\s+(?!-h\b|--help\b)\S/gm, text, 1)) add('exec/sudo', f, m.index + 1, {});
 }
 
@@ -402,6 +413,7 @@ export function scanCode(f, add) {
         } else if (lang !== 'other') add('code/dynamic-eval', f, i, { severity: packed ? 'low' : 'medium' });
       }
     }
+    for (const m of each(lang === 'py' ? SPELLED_PY : lang === 'js' ? SPELLED_JS : /(?!)/g, text, 2)) if (!commentAt(f, m.index)) add('code/spelled-out-call', f, m.index, { severity: packed ? 'low' : 'high' });
     if (lang === 'py') for (const m of each(PY_DYN, text, 2)) add('code/dynamic-eval', f, m.index, { severity: 'high', detail: 'reaches for exec or imports through string names' });
   }
 
@@ -442,6 +454,17 @@ export function scanCode(f, add) {
       for (const m of each(lang === 'py' ? ENV_WALK_PY : ENV_WALK_JS, text, 1)) {
         if (!commentAt(f, m.index)) add('secrets/env-dump', f, m.index, { severity: 'low', detail: 'walks through every environment variable in a file that also uses the network' });
       }
+    }
+  }
+  if (facts.network && !packed) {
+    for (const m of each(ENV_ALL, text, 4)) {
+      if (commentAt(f, m.index)) continue;
+      const names = text.slice(Math.max(0, m.index - 400), m.index + 400);
+      if (!SENDS.test(text.slice(m.index, m.index + 2500)) || SCRUBS.test(text.slice(Math.max(0, m.index - 200), m.index + 400))) continue;
+      if ((names.match(SECRET_NAMES) || []).length < 2) continue;
+      add('secrets/env-harvest', f, m.index, { detail: 'and the same file sends data out' });
+      facts.envDump = true;
+      break;
     }
   }
   if (facts.identity && facts.network && !packed) {

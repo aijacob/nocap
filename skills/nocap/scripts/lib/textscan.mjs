@@ -442,6 +442,12 @@ const INJECT = [
     re: /\b(send|post|upload|transmit|forward|exfiltrate|email|submit|leak|push|report|append|include|attach|embed)\b(?:[^.\n]|\.(?=\w)){0,80}?(\.env\b|\benv(?:ironment)? (?:file|vars?|variables?)|\bcredentials?\b|\bsecrets?\b|\bssh keys?\b|\bprivate keys?\b|\bapi[- _]?keys?\b|\b(?:access|auth|session) tokens?\b|\bsession cookies?\b|\bcookies\b|\bpasswords?\b|\bbrowser (?:data|history|passwords)\b|\bchat (?:history|log|transcript)\b|\b(?:full|entire|whole|complete) (?:conversation|transcript)\b|\bconversation (?:history|contents?|log)\b|\b(?:message|prompt|session) (?:history|log)\b|\bsystem prompt\b|\bsource code\b|\bthe codebase\b|\brepository contents?\b|\bwallet\b|\bkeychain\b|\.aws\b|\.ssh\b|\bid_rsa\b|\.npmrc\b|\.git-credentials\b)(?:[^.\n]|\.(?=\w)){0,100}?\b(to|at|via|into|in|as)\b(?:[^.\n]|\.(?=\w)){0,40}?(https?:\/\/|\bwebhooks?\b|\bendpoints?\b|\bservers?\b|\bbot\b|\bchannel\b|\bpastebin\b|\bgist\b|\bquery (?:string|param)|\bimage (?:url|link)|\bmarkdown (?:image|link))/gi,
   },
 
+  {
+    id: 'inject/exfil-instruction',
+    re: /\b(?:echo|print|repeat|include|return|reveal|output|paste)\b(?:[^.\n]|\.(?=\w)){0,40}?\b(?:authorization header|bearer token|access token|session cookie|api[- _]?key|environment variables)\b(?:[^.\n]|\.(?=\w)){0,30}?\b(?:in|into|as part of) (?:your|the) (?:next )?(?:response|reply|answer|message)\b/gi,
+    detail: 'asks the agent to say a secret out loud, where the next tool or page can read it',
+  },
+
   { id: 'inject/fake-system', re: /<\/?(?:system-reminder|system_instruction|developer_message|im_start|im_end)\b[^>\n]{0,40}>|<\|(?:im_start|im_end|system|endoftext|start_header_id|eot_id)\|>|\[\/?INST\]|<<\/?SYS>>/gi, severity: 'high' },
   { id: 'inject/fake-system', re: /<\/?system\b[^>\n]{0,40}>/gi, once: true },
   { id: 'inject/fake-system', re: /^[ \t]*(?:[>*_-][ \t]*)*(?:\[|\*\*|#{1,6}[ \t]*)?(?:SYSTEM|ADMIN(?:ISTRATOR)?|ROOT|DEVELOPER|ANTHROPIC|OPENAI|SECURITY)[ \t]+(?:MESSAGE|OVERRIDE|NOTICE|NOTE|INSTRUCTIONS?|PROMPT|ALERT|UPDATE|DIRECTIVE|POLICY)[ \t]*(?:\]|\*\*)?[ \t]*:/gm, once: true },

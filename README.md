@@ -35,7 +35,7 @@ Finds malware, prompt injection, hidden instructions and stolen-credential trick
 
 **nocap is a free, open-source security scanner for AI agent skills.** It checks a skill, plugin, MCP server config or whole repository before you install it, audits the ones already on your machine, and gives one of three answers: **CAP** (do not install), **SUS** (read this first) or **NO CAP** (nothing found). It works with Claude, Cursor, Codex, Windsurf, Gemini CLI, GitHub Copilot and any other agent that reads `SKILL.md`, `AGENTS.md` or `CLAUDE.md`.
 
-- **132 rules** for malware, prompt injection, credential theft, data exfiltration and supply chain attacks, each proven by a test
+- **141 rules** for malware, prompt injection, credential theft, data exfiltration and supply chain attacks, each proven by a test
 - **Follows the chain** from the instruction to the script to the package it loads, and unpacks encoded code to read it
 - **Never runs what it reads.** Zero dependencies, no account, no API key, no telemetry
 - **Four ways to use it:** agent skill, Claude plugin with a live guard, command line tool, GitHub Action
@@ -113,7 +113,7 @@ It makes no difference how the line is written: in a code block, in backticks, a
 
 ## What it catches
 
-**132 rules in 13 groups.** The full list, with reasons a non-specialist can read, is in [`references/rules.md`](skills/nocap/references/rules.md).
+**141 rules in 13 groups.** The full list, with reasons a non-specialist can read, is in [`references/rules.md`](skills/nocap/references/rules.md).
 
 | | |
 | :-- | :-- |
@@ -132,7 +132,7 @@ It makes no difference how the line is written: in a code block, in backticks, a
 
 A scanner that misses attacks is useless, and one that cries wolf gets ignored. Both are tested.
 
-**Every rule fires.** Each of the 132 rules has a sample in the test suite that must make it fire. A rule without one fails the build. On top of that sit whole attacks written the way someone would write them after reading this repository: nineteen that use no code at all, fifteen that hide behind one line pointing at a script. None may pass.
+**Every rule fires.** Each of the 141 rules has a sample in the test suite that must make it fire. A rule without one fails the build. On top of that sit whole attacks written the way someone would write them after reading this repository: nineteen that use no code at all, fifteen that hide behind one line pointing at a script. None may pass.
 
 **Honest skills stay quiet.** nocap was run against the publishers at the top of the skills.sh all-time leaderboard: **40 repositories, 1,042 skills, 9,497 files: 40 pass, 0 flagged for review, 0 blocked.** Per-repository results are in [`docs/field-run.md`](docs/field-run.md), and `node tools/field-run.mjs` reproduces them.
 
