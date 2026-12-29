@@ -1,7 +1,7 @@
 ---
 name: nocap
 description: Vet agent skills, plugins and MCP servers before they are installed, and audit the ones already on this machine. Use this skill whenever the user wants to install, add, try or update a skill or plugin (npx skills add, claude plugin install, a skills.sh link, a GitHub repository, a .skill or .zip file), asks whether a skill, plugin, repository, CLAUDE.md or AGENTS.md file is safe or can be trusted, mentions fake or malicious skills, prompt injection hidden in a skill, or the LeaderboardCoup campaign, or wants installed skills checked. Run it before the install, not after.
-license: MIT
+license: Apache-2.0
 metadata:
   version: 1.0.0
   homepage: https://github.com/aijacob/nocap

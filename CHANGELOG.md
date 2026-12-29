@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The license is now Apache 2.0 instead of MIT, with a NOTICE file that credits Athul Iyju Jacob. Versions already released stay under MIT.
 - Finds what the supply chain worms of 2026 leave behind: the files the Shai-Hulud family writes into repositories, tasks, hooks and MCP entries that start a script from another tool's folder, and install scripts that download or decode code. These are read wherever they sit in the repository, not only inside a skill.
 - MCP servers: a server that hands the agent attack tools (HexStrike, MCP Kali Server, Metasploit MCP and similar), one that listens on every network address, one started through a line of shell.
 - Dev containers that run a command on your own machine, and links with a harmless name that lead to a settings file.

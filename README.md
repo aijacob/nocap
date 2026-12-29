@@ -16,7 +16,7 @@ Finds malware, prompt injection, hidden instructions and stolen-credential trick
   <img src="https://raw.githubusercontent.com/aijacob/nocap/main/assets/badge-nocap.svg" alt="nocap: no cap">
   <img src="https://img.shields.io/badge/dependencies-0-3DDC84" alt="zero dependencies">
   <img src="https://img.shields.io/badge/node-%3E%3D18-3DDC84" alt="node 18 or newer">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3DDC84" alt="MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-3DDC84" alt="Apache 2.0"></a>
 </p>
 
 <p align="center"><img src="https://raw.githubusercontent.com/aijacob/nocap/main/assets/hero.png" alt="nocap blocking a fake skill, with its skill facts card" width="100%"></p>
@@ -310,6 +310,12 @@ The campaign facts in this repository come from these reports:
 
 ## License
 
-MIT. Made by [Athul Iyju Jacob](https://athuliyjujacob.com/).
+Apache 2.0. Made by [Athul Iyju Jacob](https://athuliyjujacob.com/).
+
+**Using nocap in your own project?** If you share it or something built on it, keep the [NOTICE](https://github.com/aijacob/nocap/blob/main/NOTICE) file with it, as the license asks. A visible credit is optional and always welcome:
+
+```md
+[![Made with nocap](https://img.shields.io/badge/made_with-nocap-3DDC84)](https://github.com/aijacob/nocap)
+```
 
 If nocap saved you from a bad install, a star helps the next person find it.
