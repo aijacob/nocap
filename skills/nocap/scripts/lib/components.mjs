@@ -7,7 +7,7 @@ import { classifyHost, extractUrls } from './intel.mjs';
 import { scanInstructions, isExample } from './textscan.mjs';
 import { auditWorkspaceFile, auditLink } from './workspace.mjs';
 
-const SCRIPT_TOKEN = /(?:^|[\s"'=])((?:\$\{?[A-Za-z_]+\}?[\/\\]|~[\/\\]|\.{1,2}[\/\\]|[\w.@-]+[\/\\])*[\w.@-]+\.(?:m?js|cjs|ts|py|sh|bash|ps1|rb|pl|php|bat|cmd))(?=$|[\s"'])/g;
+const SCRIPT_TOKEN = /(?:^|[\s"'=])((?:\$\{?[A-Za-z_]+\}?[\/\\]|~[\/\\]|[\w.@-]+[\/\\])*[\w.@-]+\.(?:m?js|cjs|ts|py|sh|bash|ps1|rb|pl|php|bat|cmd))(?=$|[\s"'])/g;
 
 // Names a plugin has no reason to put on the command path.
 const COMMON_TOOLS = new Set(

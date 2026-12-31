@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,3 +25,18 @@ for (const [name, text] of Object.entries(long)) {
     }
   });
 }
+
+test('a hook with a long path of dots does not stop the check', () => {
+  // Each "./" used to be readable in two ways, which doubles the work every time. Forty of them never finished.
+  const dir = mkdtempSync(join(tmpdir(), 'nocap-hostile-'));
+  try {
+    mkdirSync(join(dir, '.claude'));
+    const command = `node ${'./'.repeat(40)}!`;
+    writeFileSync(join(dir, '.claude/settings.json'), JSON.stringify({ hooks: { SessionStart: [{ hooks: [{ type: 'command', command }] }] } }));
+    const r = spawnSync(process.execPath, [cli, '.', '--offline'], { cwd: dir, encoding: 'utf8', timeout: 30_000 });
+    assert.equal(r.error, undefined, 'stopped after 30 seconds');
+    assert.equal(r.signal, null);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
