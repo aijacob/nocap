@@ -10,6 +10,8 @@
 - `code/spelled-out-call`: `getattr(os, "system")`, `__builtins__["exec"]`, `require('child_' + 'process')` and the like, used to get past a search for the call.
 - Text that asks the agent to repeat a token or an authorization header in its answer.
 - 141 rules. Compared with 1.0.0 on 38 security tools, skill packs and web apps, the new checks changed the verdict of two: MCP Kali Server and the Burp Suite MCP plugin, both because they give an agent attack tools.
+- A hook or MCP command holding a path such as `././././` and so on, forty times over, kept nocap busy for good, so what was being checked could stop the check. What the pattern matches has not changed.
+- Big files written to be slow no longer stall the check. An `import` followed by 300 KB of spaces, endless `rm` flags, or a SKILL.md full of commands or comments that never close used to take from half a minute to hours. Such files now take a second or so.
 
 ## 1.0.0
 

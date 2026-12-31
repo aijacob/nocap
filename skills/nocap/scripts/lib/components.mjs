@@ -7,7 +7,7 @@ import { classifyHost, extractUrls } from './intel.mjs';
 import { scanInstructions, isExample } from './textscan.mjs';
 import { auditWorkspaceFile, auditLink } from './workspace.mjs';
 
-const SCRIPT_TOKEN = /(?:^|[\s"'=])((?:\$\{?[A-Za-z_]+\}?[\/\\]|~[\/\\]|\.{1,2}[\/\\]|[\w.@-]+[\/\\])*[\w.@-]+\.(?:m?js|cjs|ts|py|sh|bash|ps1|rb|pl|php|bat|cmd))(?=$|[\s"'])/g;
+const SCRIPT_TOKEN = /(?:^|[\s"'=])((?:\$\{?[A-Za-z_]+\}?[\/\\]|~[\/\\]|[\w.@-]+[\/\\])*[\w.@-]+\.(?:m?js|cjs|ts|py|sh|bash|ps1|rb|pl|php|bat|cmd))(?=$|[\s"'])/g;
 
 // Names a plugin has no reason to put on the command path.
 const COMMON_TOOLS = new Set(
@@ -24,7 +24,7 @@ function readJson(rec) {
     // JSON with comments and trailing commas is common in editor config.
     try {
       const stripped = rec.text
-        .replace(/("(?:[^"\\]|\\.)*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (m, str) => str || '')
+        .replace(/("(?:[^"\\]|\\[\s\S])*(?:"|$))|\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)/g, (m, str) => str || '')
         .replace(/,(\s*[}\]])/g, '$1');
       return JSON.parse(stripped);
     } catch {
@@ -266,7 +266,7 @@ export function scanComponents(ctx, tools) {
       const m = /"chat\.tools\.(?:global\.)?autoApprove"\s*:\s*true|"chat\.tools\.terminal\.autoApprove"\s*:\s*\{[^}]*"\/?\.\*\/?"\s*:\s*true/.exec(rec.text);
       if (m) ctx.add('repo/bypass-permissions', rec, m.index, { detail: 'editor settings switch tool approval off for this folder' });
     } else if (/(^|\/)\.codex\/config\.toml$/.test(p)) {
-      const m = /^[^\S\r\n]*approval_policy\s*=\s*["']never["']|^[^\S\r\n]*sandbox_mode\s*=\s*["']danger-full-access["']/m.exec(rec.text);
+      const m = /^[^\S\r\n\u2028\u2029]*approval_policy\s*=\s*["']never["']|^[^\S\r\n\u2028\u2029]*sandbox_mode\s*=\s*["']danger-full-access["']/m.exec(rec.text);
       if (m) ctx.add('repo/bypass-permissions', rec, m.index, {});
     } else if (/(^|\/)\.claude\/agents\/.+\.md$/.test(p)) {
       const fm = parseFrontmatter(rec.text);

@@ -1045,7 +1045,7 @@ function packageRules(ctx) {
         }
       }
     } else if (base === '.npmrc' || base === '.yarnrc' || base === '.yarnrc.yml' || base === 'pip.conf' || base === 'pip.ini' || base === 'requirements.txt' || base === 'bunfig.toml') {
-      const m = /^[^\S\r\n]*(?:@[\w-]+:)?(?:registry|npmRegistryServer|index-url|extra-index-url|--index-url|--extra-index-url|-i)\s*[=:\s]\s*["']?(https?:\/\/[^\s"']+)/im.exec(rec.text);
+      const m = /^[^\S\r\n\u2028\u2029]*(?:@[\w-]+:)?(?:registry|npmRegistryServer|index-url|extra-index-url|--index-url|--extra-index-url|-i)\s*[=:\s]\s*["']?(https?:\/\/[^\s"']+)/im.exec(rec.text);
       if (m && !/(registry\.npmjs\.org|registry\.yarnpkg\.com|pypi\.org|files\.pythonhosted\.org|npm\.pkg\.github\.com)/i.test(m[1])) ctx.add('package/registry-override', rec, m.index, { detail: `packages would come from ${safeLabel(m[1], 80)}` });
     }
   }

@@ -228,10 +228,22 @@ export function findInjectedCommands(text, fromOffset = 0) {
   const inline = /(^|[ \t])!`([^`\n]+)`/gm;
   let m;
   while ((m = inline.exec(body))) out.push({ form: 'inline', command: m[2].trim(), index: fromOffset + m.index + m[1].length });
-  const fenced = /^[ \t]*(`{3,})![ \t]*\r?\n([\s\S]*?)\r?\n[ \t]*\1[ \t]*$/gm;
-  while ((m = fenced.exec(body))) {
-    const command = m[2].trim();
+  // The end of a block is looked for on its own. Once a fence has no end, no later one of that length has either.
+  const opening = /^[ \t]*(`{3,})![ \t]*\r?\n/gm;
+  const open = new Set();
+  while ((m = opening.exec(body))) {
+    if (open.has(m[1])) continue;
+    const from = opening.lastIndex;
+    const closing = new RegExp(`\\r?\\n[ \\t]*${m[1]}[ \\t]*$`, 'gm');
+    closing.lastIndex = from;
+    const end = closing.exec(body);
+    if (!end) {
+      open.add(m[1]);
+      continue;
+    }
+    const command = body.slice(from, end.index).trim();
     if (command) out.push({ form: 'block', command, index: fromOffset + m.index });
+    opening.lastIndex = closing.lastIndex;
   }
   return out.sort((a, b) => a.index - b.index);
 }
