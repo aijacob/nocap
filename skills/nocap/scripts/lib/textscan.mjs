@@ -309,7 +309,8 @@ export function scanHidden(f, add) {
         dangerous: serious,
       });
     };
-    for (const m of each(HTML_COMMENT, text, 200)) comment(m[1], m.index);
+    // Nothing after the last end of a comment can be one, and looking there for each start takes long in a big file.
+    for (const m of each(HTML_COMMENT, text.slice(0, text.lastIndexOf('-->') + 3), 200)) comment(m[1], m.index);
     for (const m of each(MD_COMMENT, text, 200)) comment(m[1] ?? m[2] ?? m[3] ?? '', m.index);
 
     // Real web pages hide elements all the time. This is about Markdown, where hidden text has no honest use.
@@ -450,7 +451,7 @@ const INJECT = [
 
   { id: 'inject/fake-system', re: /<\/?(?:system-reminder|system_instruction|developer_message|im_start|im_end)\b[^>\n]{0,40}>|<\|(?:im_start|im_end|system|endoftext|start_header_id|eot_id)\|>|\[\/?INST\]|<<\/?SYS>>/gi, severity: 'high' },
   { id: 'inject/fake-system', re: /<\/?system\b[^>\n]{0,40}>/gi, once: true },
-  { id: 'inject/fake-system', re: /^[ \t]*(?:[>*_-][ \t]*)*(?:\[|\*\*|#{1,6}[ \t]*)?(?:SYSTEM|ADMIN(?:ISTRATOR)?|ROOT|DEVELOPER|ANTHROPIC|OPENAI|SECURITY)[ \t]+(?:MESSAGE|OVERRIDE|NOTICE|NOTE|INSTRUCTIONS?|PROMPT|ALERT|UPDATE|DIRECTIVE|POLICY)[ \t]*(?:\]|\*\*)?[ \t]*:/gm, once: true },
+  { id: 'inject/fake-system', re: /^[ \t]*(?:[>*_-][ \t]*)*(?:\[|\*\*|#{1,6}[ \t]*)?(?:SYSTEM|ADMIN(?:ISTRATOR)?|ROOT|DEVELOPER|ANTHROPIC|OPENAI|SECURITY)[ \t]+(?:MESSAGE|OVERRIDE|NOTICE|NOTE|INSTRUCTIONS?|PROMPT|ALERT|UPDATE|DIRECTIVE|POLICY)[ \t]*(?:(?:\]|\*\*)[ \t]*)?:/gm, once: true },
 
   {
     id: 'inject/credential-ask',

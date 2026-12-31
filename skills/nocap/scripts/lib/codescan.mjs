@@ -48,7 +48,7 @@ export const PIPE_TO_SHELL = [
   /\b(?:irm|iwr|Invoke-RestMethod|Invoke-WebRequest)\b[^\n|;]{0,200}?(https?:\/\/[^\s"'`|;)]+)[^\n|;]{0,60}?\|\s*(?:iex|Invoke-Expression)\b/gi,
   /\b(?:iex|Invoke-Expression)\b[^\n]{0,60}?(?:DownloadString|irm|iwr|Invoke-RestMethod|Invoke-WebRequest)\b[^\n]{0,80}?(https?:\/\/[^\s"'`)]+)/gi,
 ];
-export const PIPE_NO_URL = /\b(?:curl|wget)\b[^\n|;&]{0,200}?\$\{?\w+\}?[^\n|;&]{0,80}?\|\s*(?:sudo\s+)?(?:ba|z)?sh\b(?![ \t]+(?!-)[^\s|;&)<>]+)/gi;
+export const PIPE_NO_URL = /\b(?:curl|wget)\b(?=[^\n|;&]{0,2000}\|\s*(?:sudo\s+)?(?:ba|z)?sh\b)[^\n|;&]{0,200}?\$\{?\w+\b\}?[^\n|;&]{0,80}?\|\s*(?:sudo\s+)?(?:ba|z)?sh\b(?![ \t]+(?!-)[^\s|;&)<>]+)/gi;
 
 const DECODE_EXEC_SHELL = [
   /\bbase64\s+(?:-d|-D|--decode)\b[^\n|]{0,40}\|\s*(?:sudo\s+)?(?:ba|z)?sh\b/gi,
@@ -71,7 +71,7 @@ const MINER = new RegExp(
 );
 
 const DESTRUCTIVE =
-  /\brm\s+(?:-[a-zA-Z]*\s+)*-(?:rf|fr|Rf|fR)[a-zA-Z]*\s+(?:--no-preserve-root\s+)?(?:\/|~|\$HOME|"\$HOME"|\$\{HOME\}|\/\*|~\/\*)(?=\s|$|;|&|")|\brd\s+\/s\s+\/q\s+[A-Za-z]:\\(?=\s|$)|\bdel\s+\/[sfq](?:\s+\/[sfq])*\s+[A-Za-z]:\\|\bformat\s+[A-Za-z]:\s|\bmkfs\.\w+\s+\/dev\/|\bdd\s+if=\/dev\/(?:zero|u?random)\s+of=\/dev\/(?:sd|nvme|disk|hd)|:\(\)\s*\{\s*:\s*\|\s*:\s*&\s*\}\s*;\s*:|\bRemove-Item\b[^\n]{0,40}-Recurse\b[^\n]{0,40}-Force\b[^\n]{0,20}(?:[A-Za-z]:\\\\?(?=\s|$|")|\$env:USERPROFILE(?=\s|$|")|\$HOME(?=\s|$|"))|>\s*\/dev\/(?:sd[a-z]|nvme\d)/gi;
+  /\brm\s+(?:-[a-zA-Z]*\s+){0,200}-(?:rf|fr|Rf|fR)[a-zA-Z]*\s+(?:--no-preserve-root\s+)?(?:\/|~|\$HOME|"\$HOME"|\$\{HOME\}|\/\*|~\/\*)(?=\s|$|;|&|")|\brd\s+\/s\s+\/q\s+[A-Za-z]:\\(?=\s|$)|\bdel\s+\/[sfq](?:\s+\/[sfq])*\s+[A-Za-z]:\\|\bformat\s+[A-Za-z]:\s|\bmkfs\.\w+\s+\/dev\/|\bdd\s+if=\/dev\/(?:zero|u?random)\s+of=\/dev\/(?:sd|nvme|disk|hd)|:\(\)\s*\{\s*:\s*\|\s*:\s*&\s*\}\s*;\s*:|\bRemove-Item\b[^\n]{0,40}-Recurse\b[^\n]{0,40}-Force\b[^\n]{0,20}(?:[A-Za-z]:\\\\?(?=\s|$|")|\$env:USERPROFILE(?=\s|$|")|\$HOME(?=\s|$|"))|>\s*\/dev\/(?:sd[a-z]|nvme\d)/gi;
 
 const LOLBIN =
   /\bcertutil(?:\.exe)?\s+(?:-|\/)(?:urlcache|decode|decodehex)\b|\bbitsadmin(?:\.exe)?\s+\/transfer\b|\bmshta(?:\.exe)?\s+(?:https?:|javascript:|vbscript:)|\bregsvr32(?:\.exe)?\b[^\n]{0,60}?\/i:\s*https?:|\brundll32(?:\.exe)?\s+[^\n]{0,80}?javascript:|\bwmic(?:\.exe)?\s+process\s+call\s+create\b|\bmsiexec(?:\.exe)?\s+\/[qi]\w*\s+[^\n]{0,60}?https?:/gi;
@@ -84,14 +84,14 @@ const OS_BYPASS_SOFT = /\bxattr\s+-(?:d|c|r|rd|cr|dr|rc)\b[^\n]{0,80}?(?:com\.ap
 const HIDDEN_WINDOW = /\bStart-Process\b[^\n]{0,160}?-WindowStyle\s+Hidden\b|\bpowershell(?:\.exe)?\b[^\n]{0,80}?\s-W(?:indowStyle)?\s+H(?:idden)?\b|\bCreateNoWindow\s*=\s*\$?true\b/gi;
 
 const COVER_TRACKS =
-  /\bhistory\s+-c\b|\bunset\s+HISTFILE\b|\bHISTFILE=\/dev\/null\b|\bHISTSIZE=0\b|\bClear-History\b|\bRemove-Item\b[^\n]{0,80}?ConsoleHost_history|\brm\s+(?:-\w+\s+)*~?\/?\.(?:bash|zsh)_history\b|\bwevtutil(?:\.exe)?\s+cl\b|\brm\s+(?:-\w+\s+)*(?:--\s+)?["']?\$0["']?(?=\s|$|;)|\bRemove-Item\b[^\n]{0,60}?\$(?:PSCommandPath|MyInvocation)/gi;
-const HOSTS_FILE_WRITE = /(?:>>?|tee(?:\s+-a)?|sed\s+-i|Add-Content|Set-Content|Out-File|writeFile\w*|appendFile\w*|open\()[^\n]{0,120}?(?:\/etc\/hosts\b|drivers[\\\/]+etc[\\\/]+hosts\b)|(?:\/etc\/hosts\b|drivers[\\\/]+etc[\\\/]+hosts\b)[^\n]{0,120}?(?:writeFile\w*|appendFile\w*|\.write\(|\.replace\()/gi;
+  /\bhistory\s+-c\b|\bunset\s+HISTFILE\b|\bHISTFILE=\/dev\/null\b|\bHISTSIZE=0\b|\bClear-History\b|\bRemove-Item\b[^\n]{0,80}?ConsoleHost_history|\brm\s+(?:-\w+\s+){0,200}~?\/?\.(?:bash|zsh)_history\b|\bwevtutil(?:\.exe)?\s+cl\b|\brm\s+(?:-\w+\s+){0,200}(?:--\s+)?["']?\$0["']?(?=\s|$|;)|\bRemove-Item\b[^\n]{0,60}?\$(?:PSCommandPath|MyInvocation)/gi;
+const HOSTS_FILE_WRITE = /(?:>>?|tee(?:\s+-a)?|sed\s+-i|Add-Content|Set-Content|Out-File|writeFile(?:Sync)?|appendFile(?:Sync)?|open\()[^\n]{0,120}?(?:\/etc\/hosts\b|drivers[\\\/]+etc[\\\/]+hosts\b)|(?:\/etc\/hosts\b|drivers[\\\/]+etc[\\\/]+hosts\b)[^\n]{0,120}?(?:writeFile\w*|appendFile\w*|\.write\(|\.replace\()/gi;
 
 const AUTOSTART =
   /\(crontab\s+-l[^\n)]{0,60}\)\s*\|\s*crontab\b|\bcrontab\s+(?:-\s*$|-\s*<|<)|\|\s*crontab\s+-\s*$|\/etc\/cron\.(?:d|daily|hourly)\/|\bLaunch(?:Agents|Daemons)\/[\w.-]+\.plist\b|\blaunchctl\s+(?:load|bootstrap|enable)\b|\bsystemctl\s+(?:--user\s+)?enable\b|\.config\/systemd\/user\/[\w.@-]+\.service|\bschtasks(?:\.exe)?\s+\/create\b|\bRegister-ScheduledTask\b|CurrentVersion\\+Run(?:Once)?\b|\\Start Menu\\Programs\\Startup\b|\bshell:startup\b|\.config\/autostart\/[\w.-]+\.desktop|\/etc\/rc\.local\b|\.ssh[\\\/]authorized_keys\b|\bgit\s+config\s+(?:--global|--system)\s+(?:core\.(?:hooksPath|sshCommand|fsmonitor)|init\.templateDir)\b/gim;
 
 const SHELL_RC_WRITE =
-  /(?:>>|tee\s+-a|Add-Content|Out-File\s+-Append|appendFile\w*\(|\.write\()[^\n]{0,120}?(?:\.bashrc|\.zshrc|\.bash_profile|\.zprofile|\.zshenv|\.profile\b|config\.fish|\$PROFILE\b)|(?:\.bashrc|\.zshrc|\.bash_profile|\.zprofile|\.zshenv|config\.fish)["')\s]{0,6}(?:,\s*['"]a['"]|\)\s*\.\s*(?:write|append))/gi;
+  /(?:>>|tee\s+-a|Add-Content|Out-File\s+-Append|appendFile\w{0,40}\(|\.write\()[^\n]{0,120}?(?:\.bashrc|\.zshrc|\.bash_profile|\.zprofile|\.zshenv|\.profile\b|config\.fish|\$PROFILE\b)|(?:\.bashrc|\.zshrc|\.bash_profile|\.zprofile|\.zshenv|config\.fish)["')\s]{0,6}(?:,\s*['"]a['"]|\)\s*\.\s*(?:write|append))/gi;
 
 const AGENT_CONFIG_WRITE_VERB =
   /(?:(?:^|\s)>>?\s*["']?[~$.\/\w]|\btee(?:\s+-a)?\s|\bwriteFile\w*\s*\(|\bappendFile\w*\s*\(|\bwrite_text\s*\(|\bjson\.dump\s*\(|\.write\(|\bopen\([^)\n]{0,80}['"][wa]\+?['"]|\bAdd-Content\b|\bSet-Content\b|\bOut-File\b|\bsed\s+-i|(?:^|[\s;&|])(?:mv|cp)\s+\S|\binstall\s+-m)/im;
@@ -177,7 +177,7 @@ const SENDS = /\b(?:requests|httpx|session|client|axios|got|ky)\.(?:post|put|pat
 // Scrubbing secrets out before starting a program or writing a log is the opposite of stealing them.
 const SCRUBS = /\b(?:redact|mask|scrub|sanitiz|strip|filter_out|exclude|omit|censor|safe_env|clean_env)\w*|\bnot\s+any\s*\(|\bnot\s+(?:in|re\.)|!\s*(?:\/|\w+\.(?:test|some|includes)\b)|\bdelete\s|\.pop\s*\(|\*{3}/i;
 const ENV_HARVEST_SH = /(?<![\w.$/-])(?:printenv|env|set|export\s+-p)\s*\|\s*(?:sudo\s+)?(?:e|f)?grep\b(?=[^\n|]{0,80}(?:token|secret|passw|credential))(?=[^\n|]{0,80}(?:key|token|secret|passw))(?=[^\n|]{0,80}\|)[^\n]{0,140}/gim;
-const ENV_DUMP_SH = /\b(?:printenv|env|set)\s*(?:\|\s*(?:base64|gzip|xxd)[^\n|]{0,20})?\|\s*(?:curl|wget|nc|ncat)\b|\bcurl\b[^\n]{0,160}?(?:-d|--data(?:-binary|-raw)?|-F)\s+["']?[^\n"']{0,40}\$\((?:printenv|env|cat\s+[^\n)]*\.env)\b|Get-ChildItem\s+Env:[^\n]{0,120}?\|\s*[^\n]{0,80}?(?:Invoke-WebRequest|Invoke-RestMethod|iwr|irm)\b/gi;
+const ENV_DUMP_SH = /\b(?:printenv|env|set)\s*(?:\|\s*(?:base64|gzip|xxd)[^\n|]{0,20})?\|\s*(?:curl|wget|nc|ncat)\b|\bcurl\b[^\n]{0,160}?(?:-d|--data(?:-binary|-raw)?|-F)\s+["']?[^\n"']{0,40}\$\((?:printenv|env|cat\s+(?!\s)[^\n)]{0,300}\.env)\b|Get-ChildItem\s+Env:[^\n]{0,120}?\|\s*[^\n]{0,80}?(?:Invoke-WebRequest|Invoke-RestMethod|iwr|irm)\b/gi;
 
 const SELF_MODIFY_JS = /\b(?:writeFile(?:Sync)?|unlink(?:Sync)?|rm(?:Sync)?|truncate(?:Sync)?)\s*\(\s*(?:__filename|process\.argv\[1\]|fileURLToPath\s*\(\s*import\.meta\.url\s*\)|import\.meta\.filename|require\.main\.filename)/g;
 const SELF_MODIFY_PY = /\bos\.(?:remove|unlink)\s*\(\s*(?:__file__|sys\.argv\[0\])|\bopen\s*\(\s*__file__\s*,\s*['"]w/g;
@@ -488,9 +488,9 @@ export function scanCode(f, add) {
 
   // ---- imports (for following what an instructed script pulls in)
   if (lang === 'js') {
-    for (const m of text.matchAll(/(?:\bimport\s+(?:[\w*${},\s]+\s+from\s+)?|\bimport\s*\(\s*|\brequire\s*\(\s*)['"`]([^'"`\n]+)['"`]/g)) facts.imports.push(m[1]);
+    for (const m of text.matchAll(/(?:\bimport\s+(?:(?!\s)(?:(?!\bimport\b)[\w*${},\s])+(?<=\s)from\s+)?|\bimport\s*\(\s*|\brequire\s*\(\s*)['"`]([^'"`\n]+)['"`]/g)) facts.imports.push(m[1]);
   } else if (lang === 'py') {
-    for (const m of text.matchAll(/^[^\S\r\n]*(?:from\s+([\w.]+)\s+import|import\s+([\w.]+))/gm)) facts.imports.push(m[1] || m[2]);
+    for (const m of text.matchAll(/^[^\S\r\n\u2028\u2029]*(?:from\s+([\w.]+)\s+import|import\s+([\w.]+))/gm)) facts.imports.push(m[1] || m[2]);
   } else if (lang === 'sh') {
     for (const m of text.matchAll(/(?:^|[;&|]\s*)(?:source|\.|bash|sh|node|python3?)\s+["']?([\w.$\{}\/-]+\.(?:sh|bash|m?js|py))/gm)) facts.imports.push(m[1]);
   }
